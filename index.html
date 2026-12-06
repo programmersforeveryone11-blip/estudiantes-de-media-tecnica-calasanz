@@ -345,7 +345,7 @@
     </div>
   </section>
 
-  <!-- CINTA ONDULADA ROJO CEREZA OSCURO CON LETRAS BLANCAS (Estilo Img 4) -->
+      <!-- CINTA ONDULADA ROJO CEREZA OSCURO CON LETRAS BLANCAS (Estilo Img 4) -->
   <div class="w-full overflow-hidden my-4 select-none relative z-20" aria-hidden="true">
     <svg viewBox="0 0 1440 165" class="w-full h-[95px] sm:h-[125px] md:h-[150px] block" preserveAspectRatio="none">
       <defs>
@@ -385,7 +385,7 @@
         <!-- Filtros rápidos: Todos / Trabajos Digitales / Trabajos Físicos -->
         <div class="flex flex-wrap justify-center gap-2.5 mt-6">
           <button type="button" onclick="filtrarServicios('todos')" id="filter-todos" class="filter-btn active px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-brandBrown text-brandButter shadow-sm transition-all">
-            Todos (17)
+            Todos (19)
           </button>
           <button type="button" onclick="filtrarServicios('digital')" id="filter-digital" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-brandBlue/60 hover:bg-brandBlue text-brandBrown border border-brandBrown/15 transition-all">
             Trabajos Digitales
@@ -396,7 +396,7 @@
         </div>
       </div>
 
-      <!-- Grid de los 15 servicios -->
+      <!-- Grid de los servicios -->
       <div id="serviciosGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         <!-- Se renderiza dinámicamente con JS -->
       </div>
@@ -607,6 +607,114 @@
     </div>
   </section>
 
+  <!-- NUEVA SECCIÓN: TRABAJOS HECHOS CON ÉXITO -->
+  <section id="exito" class="py-16 md:py-24 px-4 relative z-10 bg-notebook-grid border-b border-brandBrown/10">
+    <div class="max-w-7xl mx-auto">
+      
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block bg-brandCherry text-brandButter font-bold text-xs uppercase tracking-[0.2em] px-4 py-1.5 rounded-full border border-brandBrown/15 mb-3 shadow-sm">
+          Galería de Muestras
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-black text-brandBrown mb-3">
+          Trabajos hechos con <span class="italic text-brandCherry underline decoration-brandButter decoration-4 underline-offset-4">éxito</span> 🌟
+        </h2>
+        <p class="text-brandBrown/80 text-sm font-medium">
+          Una pequeña muestra de proyectos escolares y digitales entregados con calidad y puntualidad.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Ítem 1: Poster Publicitario -->
+        <div class="bg-brandButter/70 rounded-3xl p-5 border-2 border-brandBrown/20 shadow-sm hover:-translate-y-1 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-white px-3 py-1 rounded-full text-brandBrown">Diseño Digital</span>
+              <span class="text-xl">🖼️</span>
+            </div>
+            <h3 class="font-sans font-extrabold text-lg text-brandBrown mb-2">Poster Publicitario</h3>
+            <div class="aspect-[4/3] w-full bg-white/90 rounded-2xl border border-brandBrown/15 overflow-hidden flex items-center justify-center p-2 mb-4">
+              <img src="pos.png" alt="Poster Publicitario" class="w-full h-full object-cover rounded-xl" onerror="this.outerHTML='<div class=\'text-center p-4\'><span class=\'text-3xl block mb-1\'>🖼️</span><span class=\'font-pixel text-[9px] text-brandBrown\'>pos.png</span></div>'">
+            </div>
+          </div>
+          <span class="text-[11px] font-bold text-brandCherry text-center">Entregado y aprobado</span>
+        </div>
+
+        <!-- Ítem 2: Catálogo Promocional -->
+        <div class="bg-brandBlue/50 rounded-3xl p-5 border-2 border-brandBrown/20 shadow-sm hover:-translate-y-1 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-white px-3 py-1 rounded-full text-brandBrown">Maquetación PDF</span>
+              <span class="text-xl">🛍️</span>
+            </div>
+            <h3 class="font-sans font-extrabold text-lg text-brandBrown mb-2">Catálogo Promocional</h3>
+            <div class="aspect-[4/3] w-full bg-white/90 rounded-2xl border border-brandBrown/15 overflow-hidden flex items-center justify-center p-4 mb-4">
+              <div class="text-center">
+                <span class="text-4xl block mb-2">📄</span>
+                <span class="font-pixel text-[10px] text-brandCherry font-bold">Catálogo.pdf</span>
+              </div>
+            </div>
+          </div>
+          <a href="Catálogo.pdf" target="_blank" rel="noopener" class="text-center bg-white hover:bg-brandBrown text-brandBrown hover:text-brandButter text-xs font-bold py-2 px-4 rounded-xl border border-brandBrown/20 transition-colors">
+            Ver Catálogo PDF
+          </a>
+        </div>
+
+        <!-- Ítem 3: Diapositivas -->
+        <div class="bg-[#FBD8DC]/70 rounded-3xl p-5 border-2 border-brandBrown/20 shadow-sm hover:-translate-y-1 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-white px-3 py-1 rounded-full text-brandBrown">Presentación</span>
+              <span class="text-xl">📽️</span>
+            </div>
+            <h3 class="font-sans font-extrabold text-lg text-brandBrown mb-2">Diapositivas</h3>
+            <div class="aspect-[4/3] w-full bg-white/90 rounded-2xl border border-brandBrown/15 overflow-hidden flex items-center justify-center p-4 mb-4">
+              <div class="text-center">
+                <span class="text-4xl block mb-2">📊</span>
+                <span class="font-pixel text-[10px] text-brandCherry font-bold">dia.pdf</span>
+              </div>
+            </div>
+          </div>
+          <a href="dia.pdf" target="_blank" rel="noopener" class="text-center bg-white hover:bg-brandBrown text-brandBrown hover:text-brandButter text-xs font-bold py-2 px-4 rounded-xl border border-brandBrown/20 transition-colors">
+            Ver Diapositivas PDF
+          </a>
+        </div>
+
+        <!-- Ítem 4: Currículum Vitae -->
+        <div class="bg-[#D9E8C4]/70 rounded-3xl p-5 border-2 border-brandBrown/20 shadow-sm hover:-translate-y-1 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-white px-3 py-1 rounded-full text-brandBrown">Profesional</span>
+              <span class="text-xl">💼</span>
+            </div>
+            <h3 class="font-sans font-extrabold text-lg text-brandBrown mb-2">Currículum Vitae</h3>
+            <div class="aspect-[4/3] w-full bg-white/90 rounded-2xl border border-brandBrown/15 overflow-hidden flex items-center justify-center p-2 mb-4">
+              <img src="vitae.png" alt="Currículum Vitae" class="w-full h-full object-cover rounded-xl" onerror="this.outerHTML='<div class=\'text-center p-4\'><span class=\'text-3xl block mb-1\'>💼</span><span class=\'font-pixel text-[9px] text-brandBrown\'>vitae.png</span></div>'">
+            </div>
+          </div>
+          <span class="text-[11px] font-bold text-brandCherry text-center">Diseño limpio y moderno</span>
+        </div>
+
+        <!-- Ítem 5: Mapas Mentales -->
+        <div class="bg-brandButter/70 rounded-3xl p-5 border-2 border-brandBrown/20 shadow-sm hover:-translate-y-1 transition-all flex flex-col justify-between sm:col-span-2 lg:col-span-1">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-white px-3 py-1 rounded-full text-brandBrown">Síntesis Visual</span>
+              <span class="text-xl">🧠</span>
+            </div>
+            <h3 class="font-sans font-extrabold text-lg text-brandBrown mb-2">Mapas Mentales</h3>
+            <div class="aspect-[4/3] w-full bg-white/90 rounded-2xl border border-brandBrown/15 overflow-hidden flex items-center justify-center p-2 mb-4">
+              <img src="mental.png" alt="Mapas Mentales" class="w-full h-full object-cover rounded-xl" onerror="this.outerHTML='<div class=\'text-center p-4\'><span class=\'text-3xl block mb-1\'>🧠</span><span class=\'font-pixel text-[9px] text-brandBrown\'>mental.png</span></div>'">
+            </div>
+          </div>
+          <span class="text-[11px] font-bold text-brandCherry text-center">Estructura clara y memorable</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
   <!-- SECCIÓN DE LA CREADORA (luizabeth's .studios - Extraída y adaptada de Copia de index 2.html con estética retro/pixel) -->
   <section id="creadora" class="py-16 md:py-24 px-4 relative overflow-hidden">
     <div class="max-w-5xl mx-auto">
@@ -766,7 +874,7 @@
 
   <script>
     /* =========================================================================
-       1. CATÁLOGO DE LOS 15 SERVICIOS CON PRECIOS EXACTOS Y EXPLICACIÓN
+       1. CATÁLOGO DE LOS SERVICIOS CON PRECIOS EXACTOS Y EXPLICACIÓN
        ========================================================================= */
     const catalogoServicios = [
       {
@@ -921,6 +1029,24 @@
         tipo: "fisico",
         emoji: "🎀",
         explicacion: "Decoración creativa hecha a mano con lettering, márgenes, dibujos y detalles personalizados para las portadas de tus cuadernos, carpetas o trabajos físicos."
+      },
+      {
+        id: 18,
+        nombre: "Poster digitales",
+        precioTexto: "4 dólares",
+        precioCorto: "$4",
+        tipo: "digital",
+        emoji: "🖼️",
+        explicacion: "Diseño digital de pósters llamativos y profesionales para tus proyectos o exposiciones con excelente calidad visual."
+      },
+      {
+        id: 19,
+        nombre: "Elaboración de currículum",
+        precioTexto: "4 dólares",
+        precioCorto: "$4",
+        tipo: "digital",
+        emoji: "💼",
+        explicacion: "Diseño y estructuración de tu currículum vitae en formato digital limpio, moderno y profesional para pasantías o primeros empleos."
       }
     ];
 
