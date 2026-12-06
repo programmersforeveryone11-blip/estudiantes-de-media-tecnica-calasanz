@@ -1,1370 +1,1149 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Luizabeth | Programación y Trabajos</title>
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600;900&display=swap" rel="stylesheet">
-    
-    <style>
-        /* Reset */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: #ffffff;
-            color: #00235a;
-            overflow-x: hidden;
-        }
-
-        /* --- NAVBAR --- */
-        .navbar {
-            background-color: #ffffff;
-            height: 80px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 5%;
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            border-bottom-left-radius: 30px;
-            border-bottom-right-radius: 30px;
-        }
-
-        .logo {
-            font-family: 'Dancing Script', cursive;
-            font-size: 32px;
-            color: #990000; /* Cherry Sangre */
-            text-decoration: none;
-            font-weight: 700;
-        }
-
-        .menu-hamburguesa {
-            cursor: pointer;
-            background: none;
-            border: none;
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
-
-        .bar {
-            width: 25px;
-            height: 3px;
-            background-color: #990000;
-            border-radius: 2px;
-        }
-
-        .nav-links {
-            display: none;
-            position: absolute;
-            top: 85px;
-            right: 5%;
-            background: white;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            border-radius: 15px;
-            list-style: none;
-        }
-
-        .nav-links.active { 
-            display: block; 
-        }
-
-        .nav-links a {
-            display: block;
-            padding: 15px 20px;
-            color: #00235a;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        /* --- HERO (Saludo a la izquierda) --- */
-        .hero {
-            margin-top: 120px;
-            padding: 60px 5%;
-        }
-
-        .hero-content {
-            display: flex;
-            align-items: center;
-            justify-content: flex-start; /* Alinea todo al inicio (izquierda) */
-            gap: 40px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .hero-text {
-            flex: 1;
-            text-align: left; /* Texto a la izquierda */
-        }
-
-        .saludo {
-            font-size: clamp(2.5rem, 8vw, 4.5rem);
-            font-weight: 900;
-            line-height: 0.85;
-            color: #00235a;
-        }
-
-        .saludo span {
-            color: #990000;
-        }
-
-        .hero-img {
-            flex: 1;
-            display: flex;
-            justify-content: center;
-        }
-
-        .hero-img img {
-            width: 100%;
-            max-width: 450px;
-            border-radius: 30px;
-            box-shadow: 15px 15px 0px #990000;
-            object-fit: cover;
-        }
-
-        /* --- PESTAÑA DESPLEGABLE --- */
-        .acordeon-section {
-            padding: 40px 5%;
-            margin-bottom: 50px;
-        }
-
-        .tab-container {
-            max-width: 800px;
-            margin: 0 auto;
-            border-radius: 15px;
-            overflow: hidden;
-            border: 2px solid #f0f0f0;
-        }
-
-        .tab-header {
-            width: 100%;
-            padding: 20px;
-            background: #990000;
-            color: white;
-            border: none;
-            text-align: left;
-            font-size: 1.2rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .tab-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s ease-out;
-            background: #fffafa;
-        }
-
-        .tab-content p {
-            padding: 30px;
-            color: #333;
-            line-height: 1.8;
-        }
-
-        /* Responsive */
-        @media (max-width: 850px) {
-            .hero-content {
-                flex-direction: column;
-                text-align: center;
-            }
-            .hero-text { 
-                text-align: center; 
-            }
-            .saludo { 
-                margin-bottom: 30px; 
-            }
-        }
-
-        /* --- SECCIÓN DE PRECIOS --- */
-        .precios-section {
-            padding: 80px 5%;
-            background-color: #f8fbff; /* Azul muy clarito de fondo */
-            text-align: center;
-        }
-
-        .precios-titulo h2 {
-            font-size: 2.5rem;
-            color: #00235a;
-            margin-bottom: 10px;
-        }
-
-        .precios-titulo p {
-            color: #555;
-            margin-bottom: 50px;
-        }
-
-        .precios-container {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            flex-wrap: wrap;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .precio-card {
-            background: white;
-            padding: 40px 30px;
-            border-radius: 25px;
-            width: 320px;
-            position: relative;
-            box-shadow: 0 15px 35px rgba(0, 35, 90, 0.05);
-            transition: all 0.3s ease;
-            border: 1px solid #eef2f7;
-        }
-
-        .precio-card:hover {
-            transform: translateY(-15px);
-            box-shadow: 0 25px 50px rgba(0, 35, 90, 0.1);
-        }
-
-        /* Tarjeta Destacada (E-commerce) */
-        .precio-card.destacado {
-            border: 2px solid #0056b3;
-            transform: scale(1.05);
-        }
-
-        .precio-card.destacado:hover {
-            transform: scale(1.05) translateY(-15px);
-        }
-
-        .descuento-tag {
-            position: absolute;
-            top: 20px;
-            left: -10px;
-            background: #990000; /* Rojo Cherry para el descuento */
-            color: white;
-            padding: 5px 15px;
-            border-radius: 5px;
-            font-size: 0.8rem;
-            font-weight: bold;
-            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
-        }
-
-        .popular-tag {
-            background: #0056b3;
-            color: white;
-            padding: 3px 15px;
-            border-radius: 20px;
-            font-size: 0.7rem;
-            display: inline-block;
-            margin-bottom: 15px;
-            text-transform: uppercase;
-        }
-
-        .precio-card h3 {
-            font-size: 1.5rem;
-            color: #00235a;
-            margin-bottom: 15px;
-        }
-
-        .monto {
-            font-size: 2rem;
-            font-weight: 900;
-            color: #0056b3; /* Azul profesional */
-            margin-bottom: 25px;
-        }
-
-        .lista-servicios {
-            list-style: none;
-            margin-bottom: 30px;
-            text-align: left;
-        }
-
-        .lista-servicios li {
-            margin-bottom: 12px;
-            color: #666;
-            font-size: 0.95rem;
-        }
-
-        .lista-servicios li::before {
-            content: "✓";
-            color: #0056b3;
-            font-weight: bold;
-            margin-right: 10px;
-        }
-
-        .btn-precio {
-            display: block;
-            background: #00235a;
-            color: white;
-            padding: 12px;
-            text-decoration: none;
-            border-radius: 12px;
-            font-weight: 600;
-            transition: 0.3s;
-            cursor: pointer;
-        }
-
-        .btn-precio:hover {
-            background: #0056b3;
-        }
-
-        .btn-destacado {
-            background: #990000; /* Botón rojo para resaltar la e-commerce */
-        }
-
-        .btn-destacado:hover {
-            background: #cc0000;
-        }
-
-        /* Responsivo */
-        @media (max-width: 768px) {
-            .precio-card.destacado {
-                transform: scale(1);
-            }
-            .precio-card.destacado:hover {
-                transform: translateY(-15px);
-            }
-        }
-
-        /* --- SECCIÓN TRABAJOS ESCOLARES --- */
-        .tareas-section {
-            padding: 60px 10%;
-            background-color: #ffffff;
-        }
-
-        .tareas-intro {
-            max-width: 900px;
-            margin: 0 auto 40px auto;
-            text-align: center;
-        }
-
-        .tareas-intro h2 {
-            font-size: 2rem;
-            color: #00235a;
-            margin-bottom: 20px;
-            font-weight: 700;
-        }
-
-        .descripcion-legible {
-            font-size: 1.1rem;
-            color: #444;
-            line-height: 1.8;
-            text-align: justify; /* Lo hace ver más como un libro o informe profesional */
-        }
-
-        /* --- TABLA HORIZONTAL --- */
-        .tabla-escolar-wrapper {
-            overflow-x: auto; /* Para que en el celular se pueda deslizar de lado */
-            margin-top: 30px;
-        }
-
-        .tabla-escolar {
-            width: 100%;
-            border-collapse: separate;
-            border-spacing: 0;
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-        }
-
-        .tabla-escolar thead {
-            background-color: #ff9a76; /* Naranja Suave */
-            color: white;
-        }
-
-        .tabla-escolar th, .tabla-escolar td {
-            padding: 20px;
-            text-align: left;
-            border-bottom: 1px solid #f0f0f0;
-        }
-
-        .tabla-escolar tbody tr:hover {
-            background-color: #f9fffb; /* Cambio de color sutil al pasar el mouse */
-        }
-
-        /* Colores de los tags de precio */
-        .precio-tag-verde {
-            color: #2d6a4f; /* Verde oscuro legible */
-            background-color: #d8f3dc; /* Verde suave menta */
-            font-weight: 700;
-            text-align: center;
-            border-radius: 10px;
-        }
-
-        .precio-tag-naranja {
-            color: #a34b2d; /* Naranja oscuro */
-            background-color: #ffe5d9; /* Naranja muy suave */
-            font-weight: 700;
-            text-align: center;
-            border-radius: 10px;
-        }
-
-        /* Ajuste de esquinas para la tabla */
-        .tabla-escolar tr:last-child td {
-            border-bottom: none;
-        }
-
-        @media (max-width: 600px) {
-            .tareas-intro h2 {
-                font-size: 1.5rem;
-            }
-            .descripcion-legible {
-                font-size: 1rem;
-            }
-        }
-
-        .btn-galeria {
-            display: inline-block;
-            padding: 20px 40px;
-            background-color: #990000; /* Rojo Cherry */
-            color: white;
-            text-decoration: none;
-            font-weight: 800;
-            font-size: 1.2rem;
-            border-radius: 50px;
-            box-shadow: 0 10px 20px rgba(153, 0, 0, 0.2);
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-        }
-
-        .btn-galeria:hover {
-            transform: scale(1.1);
-            background-color: #00235a; /* Cambia a azul al pasar el mouse */
-            box-shadow: 0 15px 25px rgba(0, 35, 90, 0.3);
-        }
-
-        /* --- SECCIÓN OFRECIMIENTOS --- */
-        .ofrecimientos-section {
-            padding: 80px 5%;
-            background-color: #ffffff;
-            text-align: center;
-        }
-
-        .ofrecimientos-header h2 {
-            font-size: 2.5rem;
-            color: #00235a;
-            margin-bottom: 10px;
-            font-weight: 800;
-        }
-
-        .servicios-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 15px;
-            max-width: 1200px;
-            margin: 40px auto 0 auto;
-        }
-
-        .servicio-item {
-            background-color: #f0f4f8; /* Azul muy pálido */
-            padding: 25px 15px;
-            border-radius: 15px;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 80px;
-            cursor: pointer;
-            border: 1px solid #e2e8f0;
-            transition: transform 0.3s ease, background-color 0.2s;
-        }
-
-        .servicio-item span {
-            font-weight: 600;
-            color: #00235a;
-            font-size: 0.95rem;
-        }
-
-        /* El efecto del precio al pasar el cursor */
-        .overlay-precio {
-            position: absolute;
-            top: 100%; /* Escondido abajo */
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: #990000; /* Cherry Rojo Sangre */
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 1.1rem;
-            transition: top 0.3s ease; /* Animación de deslizamiento */
-        }
-
-        .servicio-item:hover {
-            transform: translateY(-5px);
-        }
-
-        .servicio-item:hover .overlay-precio {
-            top: 0; /* Sube y cubre el item */
-        }
-
-        /* Responsivo */
-        @media (max-width: 600px) {
-            .servicios-grid {
-                grid-template-columns: repeat(2, 1fr); /* 2 columnas en móvil */
-            }
-            .servicio-item {
-                padding: 15px 10px;
-                font-size: 0.8rem;
-            }
-        }
-
-        /* --- SECCIÓN SUCURSAL COQUETTE --- */
-        .sucursal-coquette {
-            padding: 80px 5%;
-            background-color: #fff0f5; /* Rosa Lavanda muy clarito */
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        /* Decoración flotante */
-        .sucursal-decor {
-            position: absolute;
-            top: 20px;
-            width: 100%;
-            display: flex;
-            justify-content: space-around;
-            pointer-events: none;
-        }
-
-        .corazon-icono {
-            font-size: 2rem;
-            color: rgba(153, 0, 0, 0.1); /* Cherry muy transparente */
-            animation: flotar 3s ease-in-out infinite alternate;
-        }
-
-        .corazon-icono:nth-child(2) { animation-delay: 1s; }
-        .corazon-icono:nth-child(3) { animation-delay: 2s; }
-
-        .sucursal-card {
-            background: white;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 50px;
-            border-radius: 40px;
-            box-shadow: 0 15px 40px rgba(255, 182, 193, 0.2); /* Sombra rosa suave */
-            border: 3px solid #ffb6c1; /* Rosa Claro */
-            position: relative;
-        }
-
-        .sucursal-header {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 30px;
-        }
-
-        .sucursal-header h2 {
-            font-family: 'Dancing Script', cursive;
-            font-size: 3rem;
-            color: #990000; /* Cherry Rojo Sangre */
-            font-weight: 700;
-        }
-
-        .estrellita {
-            font-size: 2rem;
-            color: #ff69b4; /* Rosa Fuerte */
-        }
-
-        .sucursal-intro {
-            font-size: 1.1rem;
-            color: #555;
-            margin-bottom: 40px;
-            font-style: italic;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .atencion-box {
-            background-color: #fdf2f4; /* Rosa Pastel muy suave */
-            padding: 30px;
-            border-radius: 20px;
-            margin-bottom: 40px;
-            border: 1px dashed #ffb6c1;
-        }
-
-        .atencion-box h3 {
-            color: #990000;
-            margin-bottom: 15px;
-        }
-
-        .atencion-box ul {
-            list-style: none;
-            color: #555;
-        }
-
-        .atencion-box li {
-            margin-bottom: 10px;
-        }
-
-        .promos-lindas h3 {
-            color: #ff69b4; /* Rosa Fuerte */
-            margin-bottom: 25px;
-        }
-
-        .destaque {
-            font-weight: 900;
-            color: #990000;
-        }
-
-        .promo-grid {
-            display: flex;
-            justify-content: space-around;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        .promo-item {
-            background: #fff;
-            padding: 20px;
-            border-radius: 15px;
-            width: 200px;
-            border: 1px solid #eee;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
-            transition: transform 0.3s ease;
-            cursor: pointer;
-        }
-
-        .promo-item:hover {
-            transform: translateY(-10px);
-        }
-
-        .destacado-promo {
-            border: 2px solid #ff69b4;
-            background-color: #fff9fb;
-        }
-
-        .promo-icono {
-            font-size: 2rem;
-            display: block;
-            margin-bottom: 10px;
-        }
-
-        .promo-precio {
-            font-weight: 800;
-            color: #990000;
-            display: block;
-            margin-top: 10px;
-        }
-
-        .sucursal-footer {
-            margin-top: 50px;
-            font-family: 'Dancing Script', cursive;
-            font-size: 1.5rem;
-            color: #ff69b4;
-        }
-
-        /* --- SECCIÓN OPORTUNIDAD --- */
-        .aprender-section {
-            padding: 100px 5%;
-            text-align: center;
-            background-color: #ffffff;
-        }
-
-        .titulo-enlace {
-            text-decoration: none; /* Quita el subrayado azul feo del link */
-            display: inline-block;
-            transition: transform 0.3s ease;
-        }
-
-        .titulo-oportunidad {
-            font-size: clamp(1.8rem, 5vw, 3.5rem); /* Se adapta al tamaño de la pantalla */
-            font-weight: 900;
-            line-height: 1.2;
-            /* Efecto de degradado Cherry a Azul */
-            background: linear-gradient(90deg, #990000, #0056b3);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            cursor: pointer;
-            margin-bottom: 15px;
-        }
-
-        .sub-click {
-            color: #666;
-            font-weight: 500;
-            font-size: 1.1rem;
-            letter-spacing: 1px;
-        }
-
-        /* Efecto al tocar o pasar el mouse */
-        .titulo-enlace:hover {
-            transform: scale(1.05); /* Se agranda un poquito */
-        }
-
-        .titulo-enlace:hover .titulo-oportunidad {
-            filter: drop-shadow(0px 5px 15px rgba(153, 0, 0, 0.2));
-        }
-
-        @media (max-width: 600px) {
-            .titulo-oportunidad {
-                padding: 0 10px;
-            }
-        }
-
-        /* --- SECCIÓN DETALLE CREADORA --- */
-        .creadora-detail {
-            padding: 80px 8%;
-            background-color: #fcfcfc;
-        }
-
-        .creadora-container {
-            display: flex;
-            align-items: center;
-            gap: 60px;
-            max-width: 1100px;
-            margin: 0 auto;
-            background: white;
-            padding: 40px;
-            border-radius: 30px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.03);
-        }
-
-        .creadora-img-col {
-            flex: 1;
-        }
-
-        .creadora-img-col img {
-            width: 100%;
-            border-radius: 20px;
-            display: block;
-            box-shadow: 10px 10px 0px #990000; /* Detalle en Rojo Cherry */
-            object-fit: cover;
-        }
-
-        .creadora-text-col {
-            flex: 1.2;
-        }
-
-        .tag-creadora {
-            background: #ffe5e5;
-            color: #990000;
-            padding: 5px 15px;
-            border-radius: 50px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            text-transform: uppercase;
-        }
-
-        .creadora-text-col h2 {
-            font-size: 2.5rem;
-            color: #00235a;
-            margin: 15px 0;
-        }
-
-        .creadora-text-col p {
-            font-size: 1.1rem;
-            color: #555;
-            line-height: 1.7;
-            margin-bottom: 25px;
-        }
-
-        .creadora-stats {
-            display: flex;
-            gap: 30px;
-            border-top: 1px solid #eee;
-            padding-top: 20px;
-        }
-
-        .creadora-stats strong {
-            display: block;
-            font-size: 1.5rem;
-            color: #990000;
-        }
-
-        .creadora-stats p {
-            font-size: 0.9rem;
-            color: #888;
-            margin: 0;
-        }
-
-        /* Fallbacks visuales para imágenes rotas */
-        .img-fallback-container {
-            width: 100%;
-            max-width: 450px;
-            aspect-ratio: 1 / 1;
-            background: linear-gradient(135deg, #00235a 0%, #990000 100%);
-            border-radius: 30px;
-            box-shadow: 15px 15px 0px #990000;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: #ffffff;
-            padding: 20px;
-            text-align: center;
-        }
-        
-        .img-fallback-container.creadora {
-            box-shadow: 10px 10px 0px #990000;
-            border-radius: 20px;
-        }
-
-        .img-fallback-container svg {
-            width: 80px;
-            height: 80px;
-            margin-bottom: 15px;
-            fill: currentColor;
-        }
-
-        .img-fallback-container span {
-            font-family: 'Dancing Script', cursive;
-            font-size: 1.8rem;
-            font-weight: bold;
-        }
-
-        /* CARRITO FLOTANTE */
-        .cart-floating {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 70px;
-            height: 70px;
-            background-color: #ffffff;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 10px 25px rgba(153, 0, 0, 0.2);
-            cursor: pointer;
-            z-index: 2000;
-            transition: 0.3s;
-            border: 2px solid #990000;
-        }
-
-        .cart-floating:hover {
-            transform: scale(1.1);
-        }
-
-        .cart-emoji {
-            font-size: 30px;
-        }
-
-        .cart-dot {
-            position: absolute;
-            top: 5px;
-            right: 5px;
-            width: 18px;
-            height: 18px;
-            background-color: #ff0000;
-            border-radius: 50%;
-            border: 2px solid white;
-            display: none; /* Se activa con JS */
-        }
-
-        /* TOAST NOTIFICATIONS */
-        .toast-container {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 9999;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            pointer-events: none;
-            max-width: 350px;
-            width: 100%;
-        }
-
-        .toast-alert {
-            background-color: #ffffff;
-            color: #00235a;
-            padding: 16px 20px;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            animation: slideIn 0.3s ease forwards, fadeOut 0.3s ease 3.7s forwards;
-            pointer-events: auto;
-            border-left: 5px solid #990000;
-        }
-
-        .toast-alert.error {
-            border-left-color: #ff4d4d;
-        }
-
-        .toast-alert.success {
-            border-left-color: #2d6a4f;
-        }
-
-        .toast-text {
-            font-size: 0.9rem;
-            font-weight: 600;
-            line-height: 1.4;
-        }
-
-        /* Animaciones */
-        @keyframes flotar {
-            from { transform: translateY(0px); }
-            to { transform: translateY(-15px); }
-        }
-
-        @keyframes slideIn {
-            from {
-                transform: translateX(120%);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }
-
-        @keyframes fadeOut {
-            from {
-                transform: translateX(0);
-                opacity: 1;
-            }
-            to {
-                transform: translateX(120%);
-                opacity: 0;
-            }
-        }
-
-        /* Responsivo para celulares */
-        @media (max-width: 850px) {
-            .creadora-container {
-                flex-direction: column;
-                text-align: center;
-                padding: 30px;
-            }
-            .creadora-stats {
-                justify-content: center;
-            }
-            .creadora-img-col img {
-                box-shadow: 0px 10px 0px #990000;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .sucursal-header h2 { font-size: 2.2rem; }
-            .sucursal-card { padding: 30px; }
-            .promo-grid { flex-direction: column; align-items: center; }
-        }
-    </style>
-    
-    <!-- Definición temprana para evitar errores de ReferenceError al cargar las imágenes -->
-    <script>
-        /* ==========================================
-           1. MANEJO DE IMÁGENES ROTAS (FALLBACK)
-           ========================================== */
-        function handleImageError(containerId, title, isCreadora = false) {
-            const container = document.getElementById(containerId);
-            if (!container) return;
-            
-            // Creamos un fallback hermoso con CSS en vez de mostrar una imagen rota
-            container.innerHTML = `
-                <div class="img-fallback-container ${isCreadora ? 'creadora' : ''}">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                    </svg>
-                    <span>${title}</span>
-                </div>
-            `;
-        }
-    </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estudiantes de Media Técnica | luizabeth's .studios</title>
+  <link rel="icon" type="image/png" href="Borde_de_sticker-removebg-preview 1@2x.png">
+
+  <!-- Google Fonts para el efecto Collage (letras distintas), Editorial y Retro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Press+Start+2P&family=Righteous&family=Syne:wght@800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS & Lucide Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandButter: '#FAEAAC',     /* Amarillo mantequilla */
+            brandButterLight: '#FDF8E4',/* Crema mantequilla suave */
+            brandBrown: '#3B2322',      /* Marrón chocolate oscuro */
+            brandBlue: '#C2D9EE',       /* Azul cielo pastel */
+            brandBlueDeep: '#4B7FA8',   /* Azul acento legible */
+            brandCherry: '#7A0C12',     /* Rojo cereza oscuro */
+            brandCherryLight: '#A81820' /* Rojo cereza vibrante */
+          },
+          fontFamily: {
+            sans: ['"DM Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            pixel: ['"Press Start 2P"', 'monospace'],
+            bubble: ['"Fredoka"', 'sans-serif'],
+            retro: ['"Righteous"', 'cursive'],
+            syne: ['"Syne"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: #FDFBF7;
+      color: #3B2322;
+      overflow-x: hidden;
+    }
+
+    /* Fondo de cuadritos sutiles estilo libreta técnica (Img 2) */
+    .bg-notebook-grid {
+      background-color: #FDFBF7;
+      background-size: 28px 28px;
+      background-image:
+        linear-gradient(to right, rgba(59, 35, 34, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(59, 35, 34, 0.045) 1px, transparent 1px),
+        radial-gradient(rgba(59, 35, 34, 0.14) 1px, transparent 1px);
+      background-position: 0 0, 0 0, 14px 14px;
+    }
+
+    /* Banner superior con fondo de estrellas (Img 3) difuminado hacia abajo */
+    .hero-stars-banner {
+      background-image: url('hsbd.jpg');
+      background-size: cover;
+      background-position: center top;
+      opacity: 0.34;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 50%, rgba(0, 0, 0, 0.2) 82%, rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 50%, rgba(0, 0, 0, 0.2) 82%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    /* Patrón de rayas superior/inferior adaptado a la nueva paleta */
+    .rayas-paleta {
+      background: repeating-linear-gradient(
+        90deg,
+        #7A0C12,
+        #7A0C12 14px,
+        #FAEAAC 14px,
+        #FAEAAC 28px,
+        #C2D9EE 28px,
+        #C2D9EE 42px,
+        #3B2322 42px,
+        #3B2322 56px
+      );
+    }
+
+    /* Estilos de letras tipo Collage / Sticker (inspirado en "the Round up.") */
+    .letter-sticker {
+      display: inline-block;
+      line-height: 1;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      user-select: none;
+    }
+    .letter-sticker:hover {
+      transform: scale(1.15) rotate(0deg) !important;
+      z-index: 10;
+    }
+
+    /* Variantes de letras individuales */
+    .l-solid-brown {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      color: #3B2322;
+    }
+    .l-pixel {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.68em;
+      color: #3B2322;
+      vertical-align: middle;
+    }
+    .l-bubble-cream {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      color: #FDF8E4;
+      -webkit-text-stroke: 2.5px #3B2322;
+      paint-order: stroke fill;
+      text-shadow: 3px 3px 0px #3B2322;
+      padding: 0 2px;
+    }
+    .l-bubble-blue {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      color: #C2D9EE;
+      -webkit-text-stroke: 2.5px #3B2322;
+      paint-order: stroke fill;
+      text-shadow: 3px 3px 0px #3B2322;
+      padding: 0 2px;
+    }
+    .l-bubble-butter {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      color: #FAEAAC;
+      -webkit-text-stroke: 2.5px #7A0C12;
+      paint-order: stroke fill;
+      text-shadow: 3px 3px 0px #3B2322;
+      padding: 0 2px;
+    }
+    .l-serif-cherry {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-style: italic;
+      color: #7A0C12;
+    }
+    .l-retro-outline {
+      font-family: 'Righteous', cursive;
+      color: #FFFFFF;
+      -webkit-text-stroke: 2px #7A0C12;
+      paint-order: stroke fill;
+      box-shadow: 2px 2px 0 #3B2322;
+      background: #FAEAAC;
+      border-radius: 8px;
+      padding: 0 5px;
+      border: 1.5px dashed #3B2322;
+    }
+
+    /* Ventanas Retro Windows 95 para la sección de la creadora */
+    .retro-window {
+      background: #FAEAAC;
+      border-top: 2px solid #FFFFFF;
+      border-left: 2px solid #FFFFFF;
+      border-right: 2px solid #3B2322;
+      border-bottom: 2px solid #3B2322;
+      box-shadow: 5px 5px 0px rgba(59, 35, 34, 0.25);
+    }
+    .retro-window-inner {
+      border-top: 2px solid #3B2322;
+      border-left: 2px solid #3B2322;
+      border-right: 2px solid #FFFFFF;
+      border-bottom: 2px solid #FFFFFF;
+    }
+    .retro-titlebar {
+      background: linear-gradient(90deg, #7A0C12 0%, #3B2322 100%);
+    }
+    .retro-btn-close {
+      background: #FAEAAC;
+      border-top: 1.5px solid #FFFFFF;
+      border-left: 1.5px solid #FFFFFF;
+      border-right: 1.5px solid #3B2322;
+      border-bottom: 1.5px solid #3B2322;
+    }
+
+    /* Carrusel horizontal suave para recursos */
+    .cursos-slider {
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: #7A0C12 rgba(59, 35, 34, 0.08);
+    }
+    .cursos-slider::-webkit-scrollbar {
+      height: 7px;
+    }
+    .cursos-slider::-webkit-scrollbar-track {
+      background: rgba(59, 35, 34, 0.06);
+      border-radius: 9999px;
+    }
+    .cursos-slider::-webkit-scrollbar-thumb {
+      background: #7A0C12;
+      border-radius: 9999px;
+    }
+
+    /* Animaciones flotantes */
+    @keyframes floatCat {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+    .animate-cat {
+      animation: floatCat 4s ease-in-out infinite;
+    }
+
+    /* Toast notification */
+    @keyframes slideUpFade {
+      0% { opacity: 0; transform: translateY(20px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
 </head>
-<body>
+<body class="bg-notebook-grid text-brandBrown antialiased selection:bg-brandCherry selection:text-brandButter relative min-h-screen">
 
-<!-- Contenedor para notificaciones flotantes hermosas -->
-<div id="toast-container" class="toast-container"></div>
+  <!-- Barra decorativa superior -->
+  <div class="fixed top-0 left-0 w-full h-1.5 rayas-paleta z-50"></div>
 
-<div id="cart-floating" class="cart-floating" onclick="location.href='carrito.html'">
-    <span class="cart-emoji">🛒</span>
-    <div id="cart-dot" class="cart-dot"></div>
-</div>
+  <!-- Contenedor de notificaciones Toast -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-[70] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none"></div>
 
-<nav class="navbar">
-    <a href="#" class="logo">Luizabeth</a>
-    
-    <button class="menu-hamburguesa" onclick="toggleMenu()" aria-label="Abrir menú">
-        <div class="bar"></div>
-        <div class="bar"></div>
-        <div class="bar"></div>
-    </button>
+  <!-- NAVBAR (Sin selector de idioma, con enlaces solicitados y botón "Pide tu tarea") -->
+  <header class="fixed top-1.5 left-0 w-full bg-[#FDFBF7]/90 backdrop-blur-xl border-b border-brandBrown/10 z-40 py-2.5 px-4 md:px-8 shadow-sm">
+    <div class="max-w-7xl mx-auto flex justify-between items-center h-11">
+      
+      <!-- Logo -->
+      <a href="#inicio" class="flex items-center gap-2 group">
+        <img src="Rediseno.png" alt="luizabeth's .studios" class="w-10 h-10 object-contain group-hover:scale-105 transition-transform" onerror="this.style.display='none'; document.getElementById('logoTextFallback').classList.remove('hidden');">
+        <span id="logoTextFallback" class="hidden font-serif italic font-black text-xl text-brandCherry">luizabeth's .studios</span>
+      </a>
 
-    <ul class="nav-links" id="menu">
-        <li><a href="https://wa.me/5804228028774" target="_blank">Contacto: +58 04228028774</a></li>
-        <li><a href="#creador">Ir a Biografía</a></li>
-    </ul>
-</nav>
+      <!-- Enlaces de navegación Desktop -->
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-6 font-bold text-xs uppercase tracking-wider text-brandBrown/85">
+        <a href="#inicio" class="hover:text-brandCherry transition-colors py-1 border-b-2 border-transparent hover:border-brandCherry">Inicio</a>
+        <a href="#servicios" onclick="filtrarServicios('digital')" class="hover:text-brandCherry transition-colors py-1 border-b-2 border-transparent hover:border-brandCherry">Trabajos Digitales</a>
+        <a href="#servicios" onclick="filtrarServicios('fisico')" class="hover:text-brandCherry transition-colors py-1 border-b-2 border-transparent hover:border-brandCherry">Trabajos Físicos</a>
+        <a href="carrito.html" onclick="irAlCarrito(event)" class="inline-flex items-center gap-1.5 hover:text-brandCherry transition-colors py-1 border-b-2 border-transparent hover:border-brandCherry">
+          <span>Carrito</span>
+          <span id="navCartCount" class="bg-brandCherry text-brandButter text-[10px] font-extrabold px-2 py-0.5 rounded-full">0</span>
+        </a>
+      </nav>
 
-<header class="hero">
-    <div class="hero-content">
-        <div class="hero-text">
-            <h1 class="saludo">
-                !!HOLA<br>
-                <span>ESTUDIANTES</span><br>
-                DE MEDIA TÉCNICA!!
-            </h1>
-        </div>
-        <div class="hero-img" id="hero-img-container">
-            <img src="autista.jpg" alt="Luizabeth Dev" id="hero-img-pic" onerror="handleImageError('hero-img-container', 'Luizabeth Dev')">
-        </div>
-    </div>
-</header>
+      <!-- Botón principal "Pide tu tarea" + Menú móvil -->
+      <div class="flex items-center gap-2.5">
+        <a href="https://wa.me/584228028774" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-brandCherry hover:bg-brandBrown text-brandButter text-xs font-bold uppercase tracking-wider py-2.5 px-4 sm:px-5 rounded-xl shadow-md shadow-brandCherry/20 transition-all duration-300 hover:scale-105">
+          <span>Pide tu tarea</span>
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+        </a>
 
-<section class="acordeon-section">
-    <div class="tab-container">
-        <button class="tab-header" onclick="toggleTab()">
-            ¿Quién creó esta web? <span>+</span>
+        <button onclick="toggleMobileMenu()" aria-label="Abrir menú" class="md:hidden p-2 rounded-xl bg-brandButter border border-brandBrown/15 text-brandBrown hover:bg-brandBlue transition-colors">
+          <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
-        <div id="tabContent" class="tab-content">
-            <p>
-                ¡Hola! Soy <b>Luizabeth</b>, estudiante de media técnica y apasionada por la programación. 
-                Creé este sitio para demostrar que el código no solo es lógica, sino también arte. 
-                Mi meta es ayudar a mis compañeros a superar retos académicos ofreciendo soluciones 
-                tecnológicas creativas y trabajos escolares impecables.
-            </p>
-        </div>
-    </div>
-</section>
-
-<!-- [Sección Reubicada: ¿Qué te puedo ofrecer? - Ahora con tus servicios actualizados] -->
-<section class="ofrecimientos-section">
-    <div class="ofrecimientos-header">
-        <h2>¿Qué te puedo ofrecer?</h2>
-        <p>Pasa el cursor sobre cada servicio para ver el precio estimado y haz clic para agregarlo al carrito</p>
+      </div>
     </div>
 
-    <div class="servicios-grid">
-        <div class="servicio-item"><span>Láminas</span><div class="overlay-precio">Desde $4</div></div>
-        <div class="servicio-item"><span>Trípticos</span><div class="overlay-precio">Desde $2</div></div>
-        <div class="servicio-item"><span>Maquetas</span><div class="overlay-precio">Desde $10</div></div>
-        <div class="servicio-item"><span>Diapositivas</span><div class="overlay-precio">Desde $2</div></div>
-        <div class="servicio-item"><span>Informes</span><div class="overlay-precio">Desde $2</div></div>
-        <div class="servicio-item"><span>Lapbooks</span><div class="overlay-precio">Desde $4</div></div>
-        <div class="servicio-item"><span>Blog Web</span><div class="overlay-precio">Desde $10</div></div>
+    <!-- Menú desplegable móvil -->
+    <div id="mobileMenu" class="hidden md:hidden mt-3 pb-3 pt-2 border-t border-brandBrown/10 flex flex-col gap-2 text-xs font-bold uppercase tracking-wider text-brandBrown">
+      <a href="#inicio" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-brandButter">Inicio</a>
+      <a href="#servicios" onclick="filtrarServicios('digital'); toggleMobileMenu();" class="px-3 py-2 rounded-lg hover:bg-brandButter">Trabajos Digitales</a>
+      <a href="#servicios" onclick="filtrarServicios('fisico'); toggleMobileMenu();" class="px-3 py-2 rounded-lg hover:bg-brandButter">Trabajos Físicos</a>
+      <a href="carrito.html" onclick="irAlCarrito(event)" class="px-3 py-2 rounded-lg bg-brandBlue/40 text-brandBrown flex items-center justify-between">
+        <span>Ir al Carrito</span>
+        <span id="mobileCartCount" class="bg-brandCherry text-brandButter text-[10px] px-2 py-0.5 rounded-full">0</span>
+      </a>
     </div>
-</section>
+  </header>
 
-<section class="tareas-section">
-    <div class="tareas-intro">
-        <h2>¿Te interesa más contratar un servicio de trabajos escolares?</h2>
-        <p class="descripcion-legible">
-            Sabemos que el ritmo de la Media Técnica puede ser pesado. Si tienes acumuladas exposiciones, 
-            informes de pasantías, investigaciones o ejercicios de lógica que no te dan tiempo de terminar, 
-            estoy aquí para apoyarte. Realizo trabajos con excelente ortografía, diseño profesional y 
-            total puntualidad para que asegures tu nota sin estrés.
-        </p>
-    </div>
-
-    <div class="tabla-escolar-wrapper">
-        <table class="tabla-escolar">
-            <thead>
-                <tr>
-                    <th>Servicio</th>
-                    <th>Descripción</th>
-                    <th>Tiempo Entrega</th>
-                    <th>Precio Estudiante</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr class="fila-tarea" style="cursor: pointer;">
-                    <td>Investigaciones</td>
-                    <td>PDF con normas APA y bibliografía.</td>
-                    <td>24 - 48 horas</td>
-                    <td><div class="precio-tag-verde">Desde $2</div></td>
-                </tr>
-                <tr class="fila-tarea" style="cursor: pointer;">
-                    <td>Exposiciones</td>
-                    <td>Diapositivas en Canva o PowerPoint.</td>
-                    <td>24 horas</td>
-                    <td><div class="precio-tag-naranja">Desde $3</div></td>
-                </tr>
-                <tr class="fila-tarea" style="cursor: pointer;">
-                    <td>Informes Técnicos</td>
-                    <td>Redacción técnica y estructurada.</td>
-                    <td>3 - 5 días</td>
-                    <td><div class="precio-tag-verde">Desde $3</div></td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<div style="text-align: center; padding: 40px;">
-    <a href="trabajos.html" class="btn-galeria">Mira mis trabajos</a>
-</div>
-
-<!-- [Sección Reubicada: Planes y Servicios] -->
-<section class="precios-section">
-    <div class="precios-titulo">
-        <h2>Planes y Servicios</h2>
-        <p>Soluciones digitales a tu medida con descuentos especiales para estudiantes</p>
-    </div>
-
-    <div class="precios-container">
-        <div class="precio-card">
-            <div class="descuento-tag">15% OFF</div>
-            <h3>Web Blog</h3>
-            <div class="monto">Desde $10</div>
-            <ul class="lista-servicios">
-                <li>Diseño Personalizado</li>
-                <li>Panel de Administración</li>
-                <li>Optimización Móvil</li>
-                <li>Sección de Comentarios</li>
-            </ul>
-            <a href="#" class="btn-precio">Lo quiero</a>
-        </div>
-
-        <div class="precio-card destacado">
-            <div class="descuento-tag">25% OFF</div>
-            <div class="popular-tag">Más Popular</div>
-            <h3>Web E-commerce</h3>
-            <div class="monto">Desde $20</div>
-            <ul class="lista-servicios">
-                <li>Carrito de Compras</li>
-                <li>Pasarela de Pagos</li>
-                <li>Gestión de Inventario</li>
-                <li>Catálogo Interactivo</li>
-            </ul>
-            <a href="#" class="btn-precio btn-destacado">Lo quiero</a>
-        </div>
-
-        <div class="precio-card">
-            <div class="descuento-tag">40% OFF</div>
-            <h3>Web Escolar</h3>
-            <div class="monto">Desde $5</div>
-            <ul class="lista-servicios">
-                <li>Formato de Tareas</li>
-                <li>Presentación Digital</li>
-                <li>Gráficos y Tablas</li>
-                <li>Entrega Rápida</li>
-            </ul>
-            <a href="#" class="btn-precio">Lo quiero</a>
-        </div>
-    </div>
-</section>
-
-<section class="sucursal-coquette">
-    <div class="sucursal-decor">
-        <span class="corazon-icono">❤️</span>
-        <span class="corazon-icono">❤️</span>
-        <span class="corazon-icono">❤️</span>
-    </div>
+  <!-- SECCIÓN HERO (Con banner de estrellas difuminado, título collage alineado a la izquierda y gatito.png a la derecha) -->
+  <section id="inicio" class="pt-28 pb-10 md:pt-36 md:pb-14 px-4 relative overflow-hidden">
     
-    <div class="sucursal-card">
-        <div class="sucursal-header">
-            <span class="estrellita">★</span>
-            <h2>Sucursal Virtual Luizabeth</h2>
-            <span class="estrellita">★</span>
-        </div>
-        
-        <p class="sucursal-intro">
-            ¡Bienvenido a mi pequeño rincón digital! Aquí atendemos con todo el amor y la 
-            dedicación del mundo. Si buscas algo especial, ¡estás en el lugar correcto!
-        </p>
-        
-        <div class="atencion-box">
-            <h3>Atención Personalizada</h3>
-            <ul>
-                <li>Consultas por WhatsApp: +58 04228028774</li>
-                <li>Horario: Lunes a Sábado, 8am - 6pm</li>
-                <li>Entregas Rápidas y Bonitas</li>
-            </ul>
-        </div>
-        
-        <div class="promos-lindas">
-            <h3>Promos Especiales <span class="destaque">¡LINDAS!</span></h3>
-            <div class="promo-grid">
-                <div class="promo-item">
-                    <span class="promo-icono">🎀</span>
-                    <p>Pack 3 Tareas</p>
-                    <span class="promo-precio">$10</span>
-                </div>
-                <div class="promo-item destacado-promo">
-                    <span class="promo-icono">🍓</span>
-                    <p>Web + Logo</p>
-                    <span class="promo-precio">$30</span>
-                </div>
-                <div class="promo-item">
-                    <span class="promo-icono">🍒</span>
-                    <p>Edición de Fotos</p>
-                    <span class="promo-precio">$10</span>
-                </div>
-            </div>
+    <!-- Banner de fondo (Img 3) difuminado en la parte inferior -->
+    <div aria-hidden="true" class="hero-stars-banner pointer-events-none absolute top-0 left-0 w-full h-[380px] sm:h-[440px] md:h-[500px] z-0"></div>
+
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center relative z-10">
+      
+      <!-- Columna Izquierda: Título Collage + Subtítulo -->
+      <div class="lg:col-span-7 text-left">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-brandButter/90 text-brandBrown rounded-full mb-5 border border-brandBrown/20 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-brandBrown"></span>
+          <span class="text-[11px] font-bold uppercase tracking-wider">Apoyo Escolar • Digital &amp; Impreso</span>
         </div>
 
-        <div class="sucursal-footer">
-            <p>¡Gracias por visitar! Con amor, Luizabeth.</p>
+        <!-- Título estilo "the Round up." alineado a la izquierda en 3 líneas -->
+        <h1 aria-label="Hola estudiantes de media técnica" class="text-4xl sm:text-6xl md:text-[64px] leading-[1.12] tracking-tight mb-6 select-none">
+          <!-- Línea 1: hola -->
+          <span class="block mb-1 sm:mb-2">
+            <span class="letter-sticker l-solid-brown -rotate-3">h</span><span class="letter-sticker l-bubble-butter rotate-2">o</span><span class="letter-sticker l-pixel -rotate-2">l</span><span class="letter-sticker l-bubble-blue rotate-3">a</span>
+          </span>
+
+          <!-- Línea 2: estudiantes -->
+          <span class="block mb-1 sm:mb-2">
+            <span class="letter-sticker l-bubble-cream -rotate-2">e</span><span class="letter-sticker l-solid-brown rotate-1">s</span><span class="letter-sticker l-retro-outline -rotate-3">t</span><span class="letter-sticker l-pixel rotate-2">u</span><span class="letter-sticker l-bubble-blue -rotate-2">d</span><span class="letter-sticker l-serif-cherry rotate-3">i</span><span class="letter-sticker l-solid-brown -rotate-1">a</span><span class="letter-sticker l-bubble-butter rotate-2">n</span><span class="letter-sticker l-solid-brown -rotate-2">t</span><span class="letter-sticker l-pixel rotate-1">e</span><span class="letter-sticker l-bubble-cream -rotate-3">s</span>
+          </span>
+
+          <!-- Línea 3: de media técnica -->
+          <span class="block">
+            <span class="letter-sticker l-solid-brown rotate-2">d</span><span class="letter-sticker l-bubble-butter -rotate-2">e</span>
+            <span class="inline-block w-2 sm:w-3"></span>
+            <span class="letter-sticker l-serif-cherry -rotate-2">m</span><span class="letter-sticker l-bubble-blue rotate-2">e</span><span class="letter-sticker l-solid-brown -rotate-1">d</span><span class="letter-sticker l-pixel rotate-3">i</span><span class="letter-sticker l-bubble-cream -rotate-2">a</span>
+            <span class="inline-block w-2 sm:w-3"></span>
+            <span class="letter-sticker l-retro-outline rotate-2">t</span><span class="letter-sticker l-solid-brown -rotate-2">é</span><span class="letter-sticker l-bubble-butter rotate-1">c</span><span class="letter-sticker l-pixel -rotate-2">n</span><span class="letter-sticker l-serif-cherry rotate-3">i</span><span class="letter-sticker l-bubble-blue -rotate-1">c</span><span class="letter-sticker l-solid-brown rotate-2">a</span>
+          </span>
+        </h1>
+
+        <!-- Frase solicitada debajo de las letras -->
+        <div class="inline-block bg-white/85 backdrop-blur-md border-2 border-brandBrown/15 rounded-2xl px-5 py-3.5 shadow-sm mb-6">
+          <p class="font-serif italic font-bold text-lg sm:text-xl md:text-2xl text-brandBrown">
+            “trabajos hechos con amor y responsabilidad”
+          </p>
         </div>
+
+        <div class="flex flex-wrap gap-3">
+          <a href="#servicios" class="bg-brandBrown hover:bg-brandCherry text-brandButter font-bold text-xs uppercase tracking-wider px-6 py-3.5 rounded-2xl shadow-md transition-all hover:scale-105 inline-flex items-center gap-2">
+            <span>Ver Catálogo y Precios</span>
+            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+          </a>
+          <a href="carrito.html" onclick="irAlCarrito(event)" class="bg-brandBlue/60 hover:bg-brandBlue text-brandBrown border border-brandBrown/15 font-bold text-xs uppercase tracking-wider px-6 py-3.5 rounded-2xl transition-all hover:scale-105 inline-flex items-center gap-2">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span>Ver mi Carrito</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Columna Derecha: gatito.png -->
+      <div class="lg:col-span-5 flex justify-center lg:justify-end relative">
+        <div class="relative w-64 sm:w-80 md:w-96 animate-cat">
+          <!-- Decoración trasera en amarillo mantequilla y azul -->
+          <div class="absolute -inset-3 bg-gradient-to-tr from-brandButter via-brandBlue/60 to-brandButter rounded-[2.5rem] rotate-3 border-2 border-brandBrown/15 -z-10"></div>
+          <div class="bg-white/90 rounded-[2.2rem] p-4 border-2 border-brandBrown/15 shadow-xl flex items-center justify-center overflow-hidden">
+            <img src="gatito.png" alt="Gatito mascota de media técnica" class="w-full h-auto object-contain rounded-2xl" onerror="this.outerHTML='<div class=\'py-12 px-6 text-center\'><span class=\'text-7xl block mb-3\'>🐱💻</span><span class=\'font-serif italic font-bold text-brandCherry text-lg\'>gatito.png</span></div>'">
+          </div>
+          <!-- Sticker flotante -->
+          <div class="absolute -bottom-3 -left-3 bg-brandCherry text-brandButter font-pixel text-[9px] px-3 py-2 rounded-xl border-2 border-brandBrown shadow-md -rotate-3">
+            ¡100% A TIEMPO!
+          </div>
+        </div>
+      </div>
+
     </div>
-</section>
+  </section>
 
-<section class="aprender-section">
-    <a href="https://www.freecodecamp.org/espanol/learn/2022/responsive-web-design/" target="_blank" class="titulo-enlace">
-        <h2 class="titulo-oportunidad">
-            Esta puede ser tu oportunidad para aprender a programar webs
+  <!-- CINTA ONDULADA ROJO CEREZA OSCURO CON LETRAS BLANCAS (Estilo Img 4) -->
+  <div class="w-full overflow-hidden my-4 select-none relative z-20" aria-hidden="true">
+    <svg viewBox="0 0 1440 165" class="w-full h-[95px] sm:h-[125px] md:h-[150px] block" preserveAspectRatio="none">
+      <defs>
+        <!-- Curva ondulada con rizo/lazo suave -->
+        <path id="wavyRibbonPath" d="M -60,70 C 180,145 420,10 680,75 C 940,140 1180,15 1500,85" fill="none" />
+      </defs>
+      <!-- Trazo grueso color rojo cereza oscuro -->
+      <use href="#wavyRibbonPath" stroke="#7A0C12" stroke-width="46" stroke-linecap="round" />
+      <!-- Borde sutil decorativo -->
+      <use href="#wavyRibbonPath" stroke="#FAEAAC" stroke-width="48" stroke-linecap="round" opacity="0.25" />
+      <use href="#wavyRibbonPath" stroke="#7A0C12" stroke-width="44" stroke-linecap="round" />
+      <!-- Texto blanco siguiendo la curva -->
+      <text fill="#FFFFFF" font-family="'DM Sans', sans-serif" font-weight="800" font-size="17" letter-spacing="2.5" dy="6">
+        <textPath href="#wavyRibbonPath" startOffset="1%">
+          TRABAJOS • DIAPOSITIVAS • LÁMINAS IMPRESAS • FOLLETOS • TARJETAS DE PRESENTACIÓN • INFORMES • INFOGRAFÍAS • MAPAS MENTALES • GUIONES • TRABAJOS • DIAPOSITIVAS • LÁMINAS IMPRESAS • FOLLETOS
+        </textPath>
+      </text>
+    </svg>
+  </div>
+
+  <!-- SECCIÓN "¿QUÉ TE OFREZCO?" (Amarillo mantequilla y Azul cielo, con hover de precio y botón "¿Qué es este servicio?") -->
+  <section id="servicios" class="py-16 md:py-24 px-4 relative z-10">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Encabezado de sección -->
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="inline-block bg-brandBlue text-brandBrown font-bold text-xs uppercase tracking-[0.2em] px-4 py-1.5 rounded-full border border-brandBrown/15 mb-3">
+          Catálogo Estudiantil
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-black text-brandBrown mb-4">
+          ¿Qué te <span class="italic text-brandCherry underline decoration-brandButter decoration-4 underline-offset-4">ofrezco</span>?
         </h2>
-        <p class="sub-click">Haz clic aquí para empezar el curso gratuito de FreeCodeCamp 🚀</p>
-    </a>
-</section>
+        <p class="text-brandBrown/80 text-sm sm:text-base font-medium bg-brandButter/70 border border-brandBrown/15 rounded-2xl px-5 py-3 inline-block">
+          Pasa el cursor sobre cada servicio para ver el precio estimado y haz clic para agregarlo al carrito
+        </p>
 
-<section class="creadora-detail" id="creador">
-    <div class="creadora-container">
-        <div class="creadora-img-col" id="creadora-img-container">
-            <img src="★ 2.jpg" alt="Luizabeth - Creadora" id="creadora-img-pic" onerror="handleImageError('creadora-img-container', 'Luizabeth - Creadora', true)">
+        <!-- Filtros rápidos: Todos / Trabajos Digitales / Trabajos Físicos -->
+        <div class="flex flex-wrap justify-center gap-2.5 mt-6">
+          <button type="button" onclick="filtrarServicios('todos')" id="filter-todos" class="filter-btn active px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-brandBrown text-brandButter shadow-sm transition-all">
+            Todos (17)
+          </button>
+          <button type="button" onclick="filtrarServicios('digital')" id="filter-digital" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-brandBlue/60 hover:bg-brandBlue text-brandBrown border border-brandBrown/15 transition-all">
+            Trabajos Digitales
+          </button>
+          <button type="button" onclick="filtrarServicios('fisico')" id="filter-fisico" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-brandButter hover:bg-brandButter/80 text-brandBrown border border-brandBrown/15 transition-all">
+            Trabajos Físicos / Impresos
+          </button>
         </div>
-        <div class="creadora-text-col">
-            <span class="tag-creadora">Dev & Estudiante</span>
-            <h2>Sobre la Creadora</h2>
-            <p>
-                Soy una estudiante de media técnica enfocada en el desarrollo web y la resolución creativa de problemas. 
-                Mi objetivo con esta plataforma es fusionar mi pasión por la programación con la ayuda académica, 
-                brindando a mis compañeros herramientas digitales que faciliten su aprendizaje. 
-                Cada línea de código que escribo está pensada para ser functional, estética y, sobre todo, útil 
-                para la comunidad estudiantil.
-            </p>
-            <div class="creadora-stats">
-                <div><strong>+10</strong><p>Proyectos</p></div>
-                <div><strong>100%</strong><p>Dedicación</p></div>
+      </div>
+
+      <!-- Grid de los 15 servicios -->
+      <div id="serviciosGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Se renderiza dinámicamente con JS -->
+      </div>
+
+      <!-- BLOQUE DE ADVERTENCIA + MENSAJE PARA PADRES, MADRES Y REPRESENTANTES -->
+      <div class="mt-16 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        
+        <!-- Tarjeta Advertencia (Rojo cereza oscuro & Amarillo mantequilla) -->
+        <div class="lg:col-span-6 bg-brandCherry text-brandButter rounded-3xl p-7 sm:p-8 border-2 border-brandBrown shadow-xl relative overflow-hidden flex flex-col justify-between">
+          <div class="absolute -right-8 -bottom-8 text-8xl opacity-15 select-none pointer-events-none">😛</div>
+          <div>
+            <div class="inline-flex items-center gap-2 bg-brandButter text-brandCherry font-extrabold text-xs uppercase tracking-widest px-3.5 py-1 rounded-full mb-4">
+              <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+              <span>¡Advertencia Importante!</span>
             </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-4">
+              Condiciones para encargar tus trabajos
+            </h3>
+            <ul class="space-y-3 text-sm sm:text-base text-brandButter/95 leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="bg-brandButter text-brandCherry font-bold rounded-full w-5 h-5 flex items-center justify-center text-xs flex-shrink-0 mt-0.5">1</span>
+                <span>Los trabajos se deben mandar a hacer con <strong>al menos 1 día de anticipación</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="bg-brandButter text-brandCherry font-bold rounded-full w-5 h-5 flex items-center justify-center text-xs flex-shrink-0 mt-0.5">2</span>
+                <span>Debes <strong>pagar un adelanto</strong> al encargar, o <strong>pagarlo una vez esté terminado</strong> para así poder entregártelo.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-brandButter/25 flex items-center justify-between">
+            <span class="font-bold text-base sm:text-lg text-white">
+              Nota: No tengo Cashea <span class="text-2xl inline-block ml-1">😛</span>
+            </span>
+            <span class="text-[11px] uppercase tracking-wider bg-brandBrown/60 text-brandButter px-3 py-1 rounded-lg">
+              Pago Móvil / Efectivo / Divisas
+            </span>
+          </div>
         </div>
+
+        <!-- Tarjeta Padres, Madres y Representantes (Azul cielo & Amarillo mantequilla) -->
+        <div class="lg:col-span-6 bg-brandBlue/55 backdrop-blur-md text-brandBrown rounded-3xl p-7 sm:p-8 border-2 border-brandBrown/20 shadow-lg flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 bg-brandBrown text-brandButter font-bold text-xs uppercase tracking-widest px-3.5 py-1 rounded-full mb-4">
+              <i data-lucide="heart-handshake" class="w-4 h-4 text-brandButter"></i>
+              <span>Mensaje Importante</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-brandBrown mb-4">
+              Padres, madres y representantes:
+            </h3>
+            <p class="text-brandBrown/90 text-sm sm:text-base leading-relaxed font-medium bg-white/75 p-5 rounded-2xl border border-brandBrown/10">
+              Que sus hijos no realicen sus trabajos y los envíen a hacer <strong>no significa ser flojos</strong>; la mayoría de veces el único problema es <strong>no saber usar las herramientas de edición</strong> para realizarlas o <strong>no tener el tiempo suficiente</strong> para hacer las mismas por la misma carga de la escuela.
+            </p>
+          </div>
+
+          <div class="mt-5 flex items-center gap-2 text-xs font-bold text-brandCherry">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>Apoyo académico responsable, puntual y adaptado a lo que pide cada profesor.</span>
+          </div>
+        </div>
+
+      </div>
     </div>
-</section>
+  </section>
 
-<script>
-    /* ==========================================
-       2. INTERFAZ (Menú y Acordeón)
-       ========================================== */
-    function toggleMenu() {
-        document.getElementById('menu').classList.toggle('active');
-    }
+  <!-- SECCIÓN RECURSOS Y CURSOS PARA ESTUDIAR (Estilo tarjetas de colores pastel como Img 5) -->
+  <section id="recursos" class="py-16 md:py-20 px-4 bg-brandButterLight/70 border-t border-b border-brandBrown/10 relative">
+    <div class="max-w-7xl mx-auto">
+      
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-brandCherry font-bold text-xs uppercase tracking-[0.2em] block mb-1">Aprende a tu ritmo</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-black text-brandBrown">
+            Recursos, Canales y Cursos para Estudiar 📚
+          </h2>
+        </div>
 
-    function toggleTab() {
-        const content = document.getElementById('tabContent');
-        const header = document.querySelector('.tab-header span');
-        if (content.style.maxHeight) {
-            content.style.maxHeight = null;
-            header.innerText = "+";
-        } else {
-            content.style.maxHeight = content.scrollHeight + "px";
-            header.innerText = "-";
-        }
-    }
+        <!-- Botones de navegación del carrusel -->
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="scrollCursos(-1)" aria-label="Anterior" class="w-10 h-10 rounded-xl bg-white border-2 border-brandBrown/20 hover:bg-brandButter text-brandBrown flex items-center justify-center shadow-sm transition-all">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </button>
+          <button type="button" onclick="scrollCursos(1)" aria-label="Siguiente" class="w-10 h-10 rounded-xl bg-white border-2 border-brandBrown/20 hover:bg-brandButter text-brandBrown flex items-center justify-center shadow-sm transition-all">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
 
-    /* ==========================================
-       3. NOTIFICACIONES PERSONALIZADAS (TOAST)
-       ========================================== */
-    function showToast(message, type = 'info') {
-        const container = document.getElementById('toast-container');
-        if (!container) return;
+      <!-- Carrusel de tarjetitas estilo Img 5 -->
+      <div id="cursosSlider" class="cursos-slider flex gap-5 overflow-x-auto pb-6 pt-1 snap-x snap-mandatory">
+        
+        <!-- Tarjeta 1: Programación Web (Azul pastel) -->
+        <article class="snap-start flex-shrink-0 w-[275px] sm:w-[300px] bg-brandBlue/75 rounded-3xl p-6 border-2 border-brandBrown/15 flex flex-col justify-between shadow-sm hover:-translate-y-1.5 transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-white/80 text-brandBrown px-2.5 py-1 rounded-full">Curso Gratis</span>
+              <span class="text-xl">💻</span>
+            </div>
+            <h3 class="font-sans font-extrabold text-lg text-brandBrown leading-snug mb-2">
+              Aprende Diseño Web Responsivo desde cero
+            </h3>
+            <p class="text-xs text-brandBrown/80 leading-relaxed mb-4">
+              Curso interactivo gratuito en español para dominar HTML, CSS y crear tus propias páginas web paso a paso.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-brandBrown/15">
+            <p class="text-[11px] font-bold text-brandBrown/70 mb-3">Plataforma: freeCodeCamp Español</p>
+            <a href="https://www.freecodecamp.org/espanol/learn/2022/responsive-web-design/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-white hover:bg-brandBrown text-brandBrown hover:text-brandButter text-xs font-bold px-4 py-2 rounded-full border border-brandBrown/20 shadow-sm transition-all">
+              <span class="w-2.5 h-2.5 rounded-full bg-brandBlueDeep"></span>
+              <span>Ir al curso</span>
+            </a>
+          </div>
+        </article>
 
-        const toast = document.createElement('div');
-        toast.className = `toast-alert ${type}`;
+        <!-- Tarjeta 2: Matemáticas y Física (Amarillo mantequilla) -->
+        <article class="snap-start flex-shrink-0 w-[275px] sm:w-[300px] bg-brandButter rounded-3xl p-6 border-2 border-brandBrown/15 flex flex-col justify-between shadow-sm hover:-translate-y-1.5 transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-white/80 text-brandBrown px-2.5 py-1 rounded-full">Canal YouTube</span>
+              <span class="text-xl">📐</span>
+            </div>
+            <h3 class="font-sans font-extrabold text-lg text-brandBrown leading-snug mb-2">
+              Matemáticas, Álgebra y Cálculo explicado fácil
+            </h3>
+            <p class="text-xs text-brandBrown/80 leading-relaxed mb-4">
+              Videos súper claros con ejercicios resueltos paso a paso para aprobar exámenes de bachillerato y media técnica.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-brandBrown/15">
+            <p class="text-[11px] font-bold text-brandBrown/70 mb-3">Canal: Matemáticas profe Alex</p>
+            <a href="https://www.youtube.com/@MatematicasprofeAlex" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-white hover:bg-brandBrown text-brandBrown hover:text-brandButter text-xs font-bold px-4 py-2 rounded-full border border-brandBrown/20 shadow-sm transition-all">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+              <span>Ver canal</span>
+            </a>
+          </div>
+        </article>
 
-        let icon = '✨';
-        if (type === 'error') icon = '🎀';
-        if (type === 'success') icon = '💖';
+        <!-- Tarjeta 3: Ciencias y Estudio Completo (Rosa suave / Cereza claro) -->
+        <article class="snap-start flex-shrink-0 w-[275px] sm:w-[300px] bg-[#FBD8DC] rounded-3xl p-6 border-2 border-brandBrown/15 flex flex-col justify-between shadow-sm hover:-translate-y-1.5 transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-white/80 text-brandBrown px-2.5 py-1 rounded-full">Página Web</span>
+              <span class="text-xl">🧪</span>
+            </div>
+            <h3 class="font-sans font-extrabold text-lg text-brandBrown leading-snug mb-2">
+              Química, Biología, Física e Informática
+            </h3>
+            <p class="text-xs text-brandBrown/80 leading-relaxed mb-4">
+              Lecciones gratuitas, prácticas interactivas y ejercicios guiados para reforzar cualquier materia científica.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-brandBrown/15">
+            <p class="text-[11px] font-bold text-brandBrown/70 mb-3">Plataforma: Khan Academy Español</p>
+            <a href="https://es.khanacademy.org/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-white hover:bg-brandBrown text-brandBrown hover:text-brandButter text-xs font-bold px-4 py-2 rounded-full border border-brandBrown/20 shadow-sm transition-all">
+              <span class="w-2.5 h-2.5 rounded-full bg-brandCherry"></span>
+              <span>Estudiar aquí</span>
+            </a>
+          </div>
+        </article>
 
-        toast.innerHTML = `
-            <span class="toast-icon">${icon}</span>
-            <div class="toast-text">${message}</div>
+        <!-- Tarjeta 4: Diseño en Canva y Herramientas (Verde menta suave) -->
+        <article class="snap-start flex-shrink-0 w-[275px] sm:w-[300px] bg-[#D9E8C4] rounded-3xl p-6 border-2 border-brandBrown/15 flex flex-col justify-between shadow-sm hover:-translate-y-1.5 transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-white/80 text-brandBrown px-2.5 py-1 rounded-full">Design School</span>
+              <span class="text-xl">🎨</span>
+            </div>
+            <h3 class="font-sans font-extrabold text-lg text-brandBrown leading-snug mb-2">
+              Aprende a diseñar diapositivas e infografías
+            </h3>
+            <p class="text-xs text-brandBrown/80 leading-relaxed mb-4">
+              Tutoriales cortos y gratuitos de Canva para mejorar tus presentaciones escolares y aprender composición visual.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-brandBrown/15">
+            <p class="text-[11px] font-bold text-brandBrown/70 mb-3">Plataforma: Canva Design School</p>
+            <a href="https://www.canva.com/es_es/aprende/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-white hover:bg-brandBrown text-brandBrown hover:text-brandButter text-xs font-bold px-4 py-2 rounded-full border border-brandBrown/20 shadow-sm transition-all">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+              <span>Aprender diseño</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Tarjeta 5: Lógica y Programación en Python (Azul pastel) -->
+        <article class="snap-start flex-shrink-0 w-[275px] sm:w-[300px] bg-brandBlue/75 rounded-3xl p-6 border-2 border-brandBrown/15 flex flex-col justify-between shadow-sm hover:-translate-y-1.5 transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-white/80 text-brandBrown px-2.5 py-1 rounded-full">Canal YouTube</span>
+              <span class="text-xl">🐍</span>
+            </div>
+            <h3 class="font-sans font-extrabold text-lg text-brandBrown leading-snug mb-2">
+              Lógica de Programación, Python y JS
+            </h3>
+            <p class="text-xs text-brandBrown/80 leading-relaxed mb-4">
+              Cursos completos y gratuitos para estudiantes de informática y media técnica que quieren programar como pros.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-brandBrown/15">
+            <p class="text-[11px] font-bold text-brandBrown/70 mb-3">Canal: MoureDev by Brais Moure</p>
+            <a href="https://www.youtube.com/@mouredev" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-white hover:bg-brandBrown text-brandBrown hover:text-brandButter text-xs font-bold px-4 py-2 rounded-full border border-brandBrown/20 shadow-sm transition-all">
+              <span class="w-2.5 h-2.5 rounded-full bg-brandBlueDeep"></span>
+              <span>Ver cursos</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN DE LA CREADORA (luizabeth's .studios - Extraída y adaptada de Copia de index 2.html con estética retro/pixel) -->
+  <section id="creadora" class="py-16 md:py-24 px-4 relative overflow-hidden">
+    <div class="max-w-5xl mx-auto">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center bg-white/85 backdrop-blur-md p-7 sm:p-10 rounded-[2.5rem] border-2 border-brandBrown/15 shadow-xl">
+        
+        <!-- Columna Izquierda: Info y Skills -->
+        <div class="lg:col-span-7 text-left space-y-4">
+          <div class="inline-flex items-center gap-2 bg-brandButter px-3 py-1 rounded-full border border-brandBrown/20">
+            <span class="text-[10px] font-pixel text-brandCherry">CREADO POR</span>
+          </div>
+
+          <div>
+            <h2 class="font-pixel text-xl sm:text-2xl md:text-3xl text-brandBrown leading-snug tracking-tight">
+              ¡Conoce a la <span class="text-brandCherry">creadora!</span>
+            </h2>
+          </div>
+
+          <div>
+            <h3 class="font-serif italic text-2xl md:text-3xl font-black text-brandBlueDeep underline decoration-brandCherry/40 underline-offset-4">
+              Luizabeth Contreras • luizabeth's .studios
+            </h3>
+          </div>
+
+          <p class="text-brandBrown font-medium text-xs sm:text-sm leading-relaxed max-w-xl">
+            Soy estudiante de media técnica, desarrolladora web y creadora de <strong>luizabeth's .studios</strong>. Construí este espacio para ayudar a mis compañeros con sus tareas, exposiciones y proyectos digitales, combinando creatividad, diseño bonito y tecnología.
+          </p>
+
+          <div class="pt-3 flex flex-wrap gap-3">
+            <a href="https://cleintes-chi.vercel.app" target="_blank" rel="noopener" class="inline-flex items-center gap-2 py-3 px-6 rounded-xl bg-brandBrown hover:bg-brandCherry text-brandButter font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-md">
+              <span>Visítame</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+            <a href="https://wa.me/584228028774" target="_blank" rel="noopener" class="inline-flex items-center gap-2 py-3 px-5 rounded-xl bg-brandButter hover:bg-brandBlue text-brandBrown border border-brandBrown/20 font-bold text-xs uppercase tracking-wider transition-all">
+              <i data-lucide="message-circle" class="w-4 h-4 text-brandCherry"></i>
+              <span>WhatsApp Directo</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Ventanas Retro Windows (MEET-LUIZABETH.EXE + CONTACTO) -->
+        <div class="lg:col-span-5 relative flex justify-center lg:justify-end pb-16 sm:pb-14">
+          
+          <!-- Ventana Principal Foto -->
+          <div class="retro-window w-64 sm:w-72 p-1.5 relative z-10 rounded-sm">
+            <div class="retro-titlebar px-2.5 py-1.5 flex items-center justify-between mb-1.5">
+              <span class="font-pixel text-[9px] text-brandButter tracking-wider">MEET-LUIZABETH.EXE</span>
+              <span class="retro-btn-close w-4 h-4 flex items-center justify-center text-[10px] font-bold text-brandBrown leading-none select-none">×</span>
+            </div>
+            <div class="retro-window-inner bg-white p-1">
+              <div class="aspect-[4/4.5] w-full overflow-hidden bg-brandBlue/30 relative">
+                <img src="Reemplazar personaje 2.png" alt="Luizabeth Contreras" class="w-full h-full object-cover" onerror="this.src='★ 2.jpg'; this.onerror=function(){this.outerHTML='<div class=\'w-full h-full flex flex-col items-center justify-center p-4 text-center bg-brandBlue/40\'><span class=\'text-5xl mb-2\'>👩‍💻✨</span><span class=\'font-pixel text-[10px] text-brandBrown\'>Luizabeth</span></div>'}">
+              </div>
+            </div>
+          </div>
+
+          <!-- Ventana Flotante Redes -->
+          <div class="retro-window w-60 sm:w-64 p-1.5 absolute -bottom-2 right-0 sm:right-2 lg:-right-2 z-20 rounded-sm">
+            <div class="retro-titlebar px-2.5 py-1 flex items-center justify-between mb-1.5">
+              <span class="font-pixel text-[9px] text-brandButter tracking-wider uppercase">CONTACTO.EXE</span>
+              <span class="retro-btn-close w-4 h-4 flex items-center justify-center text-[10px] font-bold text-brandBrown leading-none select-none">×</span>
+            </div>
+            <div class="retro-window-inner bg-[#FDF8E4] p-2.5 space-y-1.5 text-left">
+              <a href="https://www.instagram.com/luizabethsophia/" target="_blank" rel="noopener" class="flex items-center gap-2 text-[11px] font-bold text-brandBrown hover:text-brandCherry transition-colors">
+                <span class="w-5 h-5 rounded bg-white border border-brandBrown/20 flex items-center justify-center text-brandCherry flex-shrink-0">
+                  <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+            <div class="retro-window-inner bg-[#FDF8E4] p-2.5 space-y-2 text-left">
+              <a href="https://www.instagram.com/luizabethsophia/" target="_blank" rel="noopener" class="flex items-center gap-2 text-[11px] font-bold text-brandBrown hover:text-brandCherry transition-colors">
+                <span class="w-6 h-6 rounded bg-white border border-brandBrown/20 flex items-center justify-center text-brandCherry flex-shrink-0">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                </span>
+                <span class="truncate">@luizabethsophia</span>
+              </a>
+              <a href="https://www.tiktok.com/@sophibarcos" target="_blank" rel="noopener" class="flex items-center gap-2 text-[11px] font-bold text-brandBrown hover:text-brandCherry transition-colors">
+                <span class="w-6 h-6 rounded bg-white border border-brandBrown/20 flex items-center justify-center text-brandBrown flex-shrink-0">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+                </span>
+                <span class="truncate">@sophibarcos</span>
+              </a>
+              <a href="https://www.youtube.com/@SophiBarcos" target="_blank" rel="noopener" class="flex items-center gap-2 text-[11px] font-bold text-brandBrown hover:text-brandCherry transition-colors">
+                <span class="w-6 h-6 rounded bg-white border border-brandBrown/20 flex items-center justify-center text-brandCherry flex-shrink-0">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
+                </span>
+                <span class="truncate">@SophiBarcos</span>
+              </a>
+              <a href="https://github.com/programmersforeveryone11-blip" target="_blank" rel="noopener" class="flex items-center gap-2 text-[11px] font-bold text-brandBrown hover:text-brandCherry transition-colors">
+                <span class="w-6 h-6 rounded bg-white border border-brandBrown/20 flex items-center justify-center text-brandBrown flex-shrink-0">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                </span>
+                <span class="truncate">programmersforeveryone11-blip</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-brandButter/50 py-8 px-4 border-t border-brandBrown/15 relative pb-10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+      <div>
+        <span class="font-serif italic font-black text-xl text-brandCherry">luizabeth's .studios</span>
+        <p class="text-xs text-brandBrown/75 mt-1">Creado con amor, código y responsabilidad para estudiantes de Media Técnica.</p>
+      </div>
+    </div>
+    <div class="absolute bottom-0 left-0 w-full h-1.5 rayas-paleta"></div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE DE CARRITO (Conectado a carrito.html con contador y estética acorde) -->
+  <a href="carrito.html" onclick="irAlCarrito(event)" id="floatingCartBtn" aria-label="Ir al carrito de compras" class="fixed bottom-6 right-6 z-50 bg-brandCherry hover:bg-brandBrown text-brandButter px-5 py-3.5 rounded-full shadow-2xl border-2 border-brandButter flex items-center gap-3 transition-all duration-300 hover:scale-105 group">
+    <div class="relative">
+      <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+      <span id="floatingCartBadge" class="absolute -top-2.5 -right-2.5 bg-brandButter text-brandCherry font-extrabold text-[11px] w-5 h-5 rounded-full flex items-center justify-center border border-brandBrown shadow-sm">
+        0
+      </span>
+    </div>
+    <span class="font-bold text-xs uppercase tracking-wider hidden sm:inline">Carrito</span>
+  </a>
+
+  <!-- MODAL "¿QUÉ ES ESTE SERVICIO?" -->
+  <div id="infoServicioModal" onclick="if(event.target===this) cerrarModalInfo()" class="fixed inset-0 bg-brandBrown/65 backdrop-blur-sm z-[60] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="bg-[#FDFBF7] rounded-3xl w-full max-w-md overflow-hidden shadow-2xl border-2 border-brandBrown transform scale-95 transition-all duration-300 relative">
+      <div class="w-full h-2 rayas-paleta"></div>
+      <button type="button" onclick="cerrarModalInfo()" aria-label="Cerrar" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-brandButter hover:bg-brandCherry text-brandBrown hover:text-brandButter flex items-center justify-center transition-colors">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="p-7">
+        <span id="modalServicioTag" class="inline-block bg-brandBlue text-brandBrown text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-3">
+          ¿Qué es este servicio?
+        </span>
+        <h3 id="modalServicioTitulo" class="font-serif text-2xl font-black text-brandBrown mb-2">
+          Título del servicio
+        </h3>
+        <div id="modalServicioPrecio" class="inline-block bg-brandButter text-brandCherry font-extrabold text-sm px-3.5 py-1 rounded-xl border border-brandBrown/15 mb-4">
+          $0
+        </div>
+        <p id="modalServicioDesc" class="text-brandBrown/85 text-sm leading-relaxed bg-white p-4 rounded-2xl border border-brandBrown/10 mb-6">
+          Descripción detallada del servicio...
+        </p>
+
+        <div class="flex gap-2.5">
+          <button type="button" id="modalAgregarBtn" class="flex-1 bg-brandCherry hover:bg-brandBrown text-brandButter font-bold text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl shadow-md transition-all inline-flex items-center justify-center gap-2">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span>Agregar al carrito</span>
+          </button>
+          <button type="button" onclick="cerrarModalInfo()" class="bg-brandButter hover:bg-brandBlue text-brandBrown font-bold text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl border border-brandBrown/15 transition-all">
+            Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. CATÁLOGO DE LOS 15 SERVICIOS CON PRECIOS EXACTOS Y EXPLICACIÓN
+       ========================================================================= */
+    const catalogoServicios = [
+      {
+        id: 1,
+        nombre: "Diseño de láminas",
+        precioTexto: "3 dólares",
+        precioCorto: "$3",
+        tipo: "digital",
+        emoji: "🎨",
+        explicacion: "Se diseña el arte digital completo de tu lámina escolar con estructura visual atractiva, títulos llamativos, ilustraciones y colores combinados listo para que tú lo imprimas o proyectes."
+      },
+      {
+        id: 2,
+        nombre: "Impresión de láminas",
+        precioTexto: "5 dólares",
+        precioCorto: "$5",
+        tipo: "fisico",
+        emoji: "🖨️",
+        explicacion: "Recibes tu lámina escolar ya impresa en alta calidad y lista para llevar a tu exposición en clases sin preocuparte por buscar papelería ni tintas."
+      },
+      {
+        id: 3,
+        nombre: "Folletos diseño",
+        precioTexto: "3 dólares",
+        precioCorto: "$3",
+        tipo: "digital",
+        emoji: "📄",
+        explicacion: "Diseño digital de dípticos o trípticos organizados por caras, con buena distribución de texto, imágenes y tipografía limpia listo para entregar o imprimir."
+      },
+      {
+        id: 4,
+        nombre: "Impresión de folletos",
+        precioTexto: "10 x $5",
+        precioCorto: "10 x $5",
+        tipo: "fisico",
+        emoji: "📑",
+        explicacion: "Pack de 10 folletos impresos a color por ambas caras y doblados prolijamente, ideal para repartir a tus compañeros y profesores durante una exposición."
+      },
+      {
+        id: 5,
+        nombre: "Diseño de tarjetas de presentación",
+        precioTexto: "4 dólares",
+        precioCorto: "$4",
+        tipo: "digital",
+        emoji: "🪪",
+        explicacion: "Creación de tarjetas de presentación personalizadas para tus proyectos de emprendimiento, pasantías o marcas escolares con tus datos y redes sociales."
+      },
+      {
+        id: 6,
+        nombre: "Diapositivas",
+        precioTexto: "4 por $4 (+0,99 Bs c/u extra)",
+        precioCorto: "4 x $4",
+        tipo: "digital",
+        emoji: "📽️",
+        explicacion: "Pack base de 4 diapositivas diseñadas profesionalmente (en Canva o PowerPoint) con transiciones y poco texto clave. Si agregas más diapositivas, solo suma 0,99 bolívares por cada una adicional."
+      },
+      {
+        id: 7,
+        nombre: "Informes (solo digitales)",
+        precioTexto: "6 dólares",
+        precioCorto: "$6",
+        tipo: "digital",
+        emoji: "📝",
+        explicacion: "Redacción, investigación y maquetación de informes escritos entregados en formato digital (Word / PDF) con portada, introducción, desarrollo, conclusión y bibliografía."
+      },
+      {
+        id: 8,
+        nombre: "Edición de videos para YouTube (solo YouTube)",
+        precioTexto: "10 dólares",
+        precioCorto: "$10",
+        tipo: "digital",
+        emoji: "🎬",
+        explicacion: "Edición dinámica exclusiva para videos de YouTube: cortes limpios, música de fondo sin copyright, textos en pantalla y transiciones fluidas para tus proyectos audiovisuales."
+      },
+      {
+        id: 9,
+        nombre: "Blog web",
+        precioTexto: "10 dólares",
+        precioCorto: "$10",
+        tipo: "digital",
+        emoji: "🌐",
+        explicacion: "Desarrollo de una página web tipo blog personalizada sobre el tema de tu materia o proyecto de media técnica, con diseño moderno y adaptable a celulares."
+      },
+      {
+        id: 10,
+        nombre: "Diseño de catálogos",
+        precioTexto: "7 dólares",
+        precioCorto: "$7",
+        tipo: "digital",
+        emoji: "🛍️",
+        explicacion: "Catálogo digital interactivo o en PDF con fotos, descripciones y precios organizados profesionalmente para proyectos de comercio, emprendimiento o exposiciones."
+      },
+      {
+        id: 11,
+        nombre: "Trabajos o tareas personalizadas",
+        precioTexto: "A partir de $2",
+        precioCorto: "Desde $2",
+        tipo: "digital",
+        emoji: "✨",
+        explicacion: "Cualquier asignación especial, cuestionario, ensayo o actividad escolar adaptada exactamente a las instrucciones de tu guía o profesor. El precio inicia en $2 según su extensión."
+      },
+      {
+        id: 12,
+        nombre: "Diseño de revistas digitales",
+        precioTexto: "20 dólares",
+        precioCorto: "$20",
+        tipo: "digital",
+        emoji: "📖",
+        explicacion: "Maquetación editorial completa de revista digital con portada, índice, artículos ilustrados y diseño tipo publicación profesional lista para entregar en PDF."
+      },
+      {
+        id: 13,
+        nombre: "Redacción de guion para exposiciones",
+        precioTexto: "2 dólares",
+        precioCorto: "$2",
+        tipo: "digital",
+        emoji: "🎤",
+        explicacion: "Se te organiza o crea un guion claro y natural para que expongas con seguridad frente a la clase. Tú eliges el tema, qué tan largo quieres que sea y los puntos clave a mencionar."
+      },
+      {
+        id: 14,
+        nombre: "Mapas mentales",
+        precioTexto: "2 dólares",
+        precioCorto: "$2",
+        tipo: "digital",
+        emoji: "🧠",
+        explicacion: "Síntesis visual de tu tema mediante conectores, palabras clave, íconos y colores estratégicos para facilitar la memorización y comprensión rápida."
+      },
+      {
+        id: 15,
+        nombre: "Infografías",
+        precioTexto: "2 dólares",
+        precioCorto: "$2",
+        tipo: "digital",
+        emoji: "📊",
+        explicacion: "Diseño gráfico vertical u horizontal que resume datos, procesos o investigaciones mediante gráficos visuales atractivos y fáciles de leer."
+      },
+      {
+        id: 16,
+        nombre: "Informes impresos",
+        precioTexto: "10 dólares (a partir de 5 hojas)",
+        precioCorto: "Desde $10",
+        tipo: "fisico",
+        emoji: "🖨️",
+        explicacion: "Redacción, investigación, maquetación e impresión física de tu informe escolar listo para entregar en carpeta o engargolado (tarifa base de 10 dólares a partir de 5 hojas)."
+      },
+      {
+        id: 17,
+        nombre: "Decoración de portadas",
+        precioTexto: "4 dólares",
+        precioCorto: "$4",
+        tipo: "fisico",
+        emoji: "🎀",
+        explicacion: "Decoración creativa hecha a mano con lettering, márgenes, dibujos y detalles personalizados para las portadas de tus cuadernos, carpetas o trabajos físicos."
+      }
+    ];
+
+    let filtroActual = 'todos';
+
+    /* =========================================================================
+       2. RENDERIZADO DE SERVICIOS Y HOVER INTERACTIVO
+       ========================================================================= */
+    function renderServicios() {
+      const grid = document.getElementById('serviciosGrid');
+      if (!grid) return;
+
+      const filtrados = filtroActual === 'todos'
+        ? catalogoServicios
+        : catalogoServicios.filter(s => s.tipo === filtroActual);
+
+      grid.innerHTML = filtrados.map((item, idx) => {
+        // Alternar tarjetas entre amarillo mantequilla suave y azul cielo suave
+        const esAzul = idx % 2 === 1;
+        const cardBg = esAzul
+          ? 'bg-brandBlue/40 hover:bg-brandBlue/60 border-brandBrown/20'
+          : 'bg-brandButter/65 hover:bg-brandButter/90 border-brandBrown/20';
+
+        return `
+          <div onclick="agregarAlCarrito('${item.nombre.replace(/'/g, "\\'")}', '${item.precioTexto.replace(/'/g, "\\'")}')"
+               class="group relative ${cardBg} rounded-3xl p-6 border-2 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 cursor-pointer overflow-hidden flex flex-col justify-between min-h-[155px]">
+            
+            <!-- Contenido visible normalmente -->
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="w-11 h-11 rounded-2xl bg-white/90 border border-brandBrown/15 flex items-center justify-center text-2xl shadow-sm flex-shrink-0">
+                  ${item.emoji}
+                </span>
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-widest ${item.tipo === 'fisico' ? 'text-brandCherry' : 'text-brandBlueDeep'} block">
+                    ${item.tipo === 'fisico' ? 'Físico / Impreso' : 'Digital'}
+                  </span>
+                  <h3 class="font-sans font-extrabold text-base text-brandBrown leading-snug">
+                    ${item.nombre}
+                  </h3>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-brandBrown/10 flex items-center justify-between text-xs group-hover:opacity-0 transition-opacity duration-200">
+              <span class="font-bold text-brandBrown/75">Pasa el cursor para ver precio</span>
+              <button type="button"
+                      onclick="event.stopPropagation(); abrirModalInfo(${item.id})"
+                      class="inline-flex items-center gap-1 bg-white/95 hover:bg-brandBrown text-brandBrown hover:text-brandButter font-bold text-[11px] px-3 py-1.5 rounded-full border border-brandBrown/20 shadow-sm transition-colors">
+                <i data-lucide="help-circle" class="w-3.5 h-3.5 text-brandCherry"></i>
+                <span>¿Qué es este servicio?</span>
+              </button>
+            </div>
+
+            <!-- Overlay al pasar el cursor (Hover) con el precio y opción de agregar -->
+            <div class="absolute inset-0 bg-brandBrown/95 text-brandButter p-5 flex flex-col items-center justify-center text-center opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity duration-300 z-20">
+              <span class="text-[10px] font-bold uppercase tracking-widest text-brandBlue mb-1">Precio Estimado</span>
+              <p class="font-serif text-2xl sm:text-3xl font-black text-brandButter mb-2">
+                ${item.precioTexto}
+              </p>
+              <span class="inline-flex items-center gap-1.5 bg-brandCherry text-brandButter text-xs font-bold px-4 py-1.5 rounded-full mb-2.5 shadow">
+                <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+                <span>Clic para agregar al carrito</span>
+              </span>
+              <button type="button"
+                      onclick="event.stopPropagation(); abrirModalInfo(${item.id})"
+                      class="text-[11px] font-bold text-brandBlue hover:text-white underline underline-offset-4">
+                ¿Qué es este servicio?
+              </button>
+            </div>
+
+          </div>
         `;
+      }).join('');
 
-        container.appendChild(toast);
-
-        // Remover automáticamente el elemento del DOM al finalizar la animación de salida
-        setTimeout(() => {
-            toast.remove();
-        }, 4000);
+      if (window.lucide) lucide.createIcons();
     }
 
-    /* ==========================================
-       4. SISTEMA DEL CARRITO (Lógica Integrada)
-       ========================================== */
-    let carrito = JSON.parse(localStorage.getItem('mi_carrito')) || [];
+    function filtrarServicios(tipo) {
+      filtroActual = tipo;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('bg-brandBrown', 'text-brandButter');
+        btn.classList.add('bg-brandButter', 'text-brandBrown');
+      });
+      const activeBtn = document.getElementById(`filter-${tipo}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-brandButter', 'bg-brandBlue/60', 'text-brandBrown');
+        activeBtn.classList.add('bg-brandBrown', 'text-brandButter');
+      }
+      renderServicios();
+    }
 
-    function actualizarPuntoRojo() {
-        const dot = document.getElementById('cart-dot');
-        if (dot) {
-            // Si hay 4 o más cosas, aparece el punto rojo
-            dot.style.display = (carrito.length >= 4) ? 'block' : 'none';
-        }
+    /* =========================================================================
+       3. MODAL "¿QUÉ ES ESTE SERVICIO?"
+       ========================================================================= */
+    function abrirModalInfo(id) {
+      const servicio = catalogoServicios.find(s => s.id === id);
+      if (!servicio) return;
+
+      document.getElementById('modalServicioTag').textContent = servicio.tipo === 'fisico' ? 'Servicio Físico / Impreso' : 'Servicio Digital';
+      document.getElementById('modalServicioTitulo').textContent = `${servicio.emoji} ${servicio.nombre}`;
+      document.getElementById('modalServicioPrecio').textContent = `Precio: ${servicio.precioTexto}`;
+      document.getElementById('modalServicioDesc').textContent = servicio.explicacion;
+
+      const btnAgregar = document.getElementById('modalAgregarBtn');
+      btnAgregar.onclick = () => {
+        agregarAlCarrito(servicio.nombre, servicio.precioTexto);
+        cerrarModalInfo();
+      };
+
+      const modal = document.getElementById('infoServicioModal');
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      modal.querySelector('div').classList.remove('scale-95');
+    }
+
+    function cerrarModalInfo() {
+      const modal = document.getElementById('infoServicioModal');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      modal.querySelector('div').classList.add('scale-95');
+    }
+
+    /* =========================================================================
+       4. CARRITO DE COMPRAS (Compatible con localStorage + URL para file:// y web)
+       ========================================================================= */
+    function cargarCarritoInicial() {
+      const params = new URLSearchParams(window.location.search);
+      const itemsUrl = params.get('items');
+      if (itemsUrl) {
+        try {
+          const parsed = JSON.parse(decodeURIComponent(itemsUrl));
+          if (Array.isArray(parsed)) {
+            localStorage.setItem('mi_carrito', JSON.stringify(parsed));
+            return parsed;
+          }
+        } catch (e) {}
+      }
+      try {
+        return JSON.parse(localStorage.getItem('mi_carrito')) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    let carrito = cargarCarritoInicial();
+
+    function irAlCarrito(event) {
+      if (event) event.preventDefault();
+      const dataCodificada = encodeURIComponent(JSON.stringify(carrito));
+      window.location.href = `carrito.html?items=${dataCodificada}`;
+    }
+
+    function actualizarContadoresCarrito() {
+      const total = carrito.length;
+      const badgeFloating = document.getElementById('floatingCartBadge');
+      const badgeNav = document.getElementById('navCartCount');
+      const badgeMobile = document.getElementById('mobileCartCount');
+
+      if (badgeFloating) badgeFloating.textContent = total;
+      if (badgeNav) badgeNav.textContent = total;
+      if (badgeMobile) badgeMobile.textContent = total;
+    }
+
+    function showToast(mensaje, tipo = 'success') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      const bgStyle = tipo === 'error'
+        ? 'bg-brandCherry text-brandButter border-brandButter'
+        : 'bg-brandBrown text-brandButter border-brandButter';
+
+      toast.className = `toast-enter pointer-events-auto ${bgStyle} border-2 rounded-2xl p-4 shadow-xl flex items-center gap-3`;
+      toast.innerHTML = `
+        <span class="text-xl">${tipo === 'error' ? '⚠️' : '🛒'}</span>
+        <p class="text-xs font-bold leading-snug">${mensaje}</p>
+      `;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
     }
 
     function agregarAlCarrito(nombre, precio) {
-        if (carrito.length >= 4) {
-            showToast("¡Carrito lleno! El límite son 4 servicios para asegurar calidad 🎀", "error");
-            return;
-        }
+      carrito.push({ nombre: nombre, precio: precio });
+      localStorage.setItem('mi_carrito', JSON.stringify(carrito));
+      actualizarContadoresCarrito();
 
-        carrito.push({ nombre: nombre, precio: precio });
-        localStorage.setItem('mi_carrito', JSON.stringify(carrito));
+      showToast(`¡"${nombre}" (${precio}) agregado al carrito!`);
 
-        actualizarPuntoRojo();
-        showToast(`¡${nombre} (${precio}) agregado al carrito con éxito!`, "success");
-
-        // Animación visual del carrito flotante
-        const cartBtn = document.getElementById('cart-floating');
-        if (cartBtn) {
-            cartBtn.style.transform = "scale(1.2) rotate(10deg)";
-            setTimeout(() => { cartBtn.style.transform = "scale(1)"; }, 250);
-        }
+      const btn = document.getElementById('floatingCartBtn');
+      if (btn) {
+        btn.classList.add('scale-110');
+        setTimeout(() => btn.classList.remove('scale-110'), 250);
+      }
     }
 
-    /* ==========================================
-       5. ASIGNACIÓN DE EVENTOS (DOM Ready)
-       ========================================== */
-    document.addEventListener('DOMContentLoaded', () => {
-        // Inicializar punto rojo
-        actualizarPuntoRojo();
+    /* =========================================================================
+       5. UTILIDADES UI (Menú móvil y slider de cursos)
+       ========================================================================= */
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      if (menu) menu.classList.toggle('hidden');
+    }
 
-        // A. Items de "¿Qué te puedo ofrecer?" (Se adapta automáticamente a la nueva lista de 7 items)
-        const itemsOfrecimiento = document.querySelectorAll('.servicio-item');
-        itemsOfrecimiento.forEach(item => {
-            item.addEventListener('click', (e) => {
-                const nombre = item.querySelector('span').innerText;
-                const precio = item.querySelector('.overlay-precio').innerText;
-                agregarAlCarrito(nombre, precio);
-                
-                // Efecto táctil/click
-                item.style.backgroundColor = "#e2e8f0";
-                setTimeout(() => { item.style.backgroundColor = "#f0f4f8"; }, 100);
-            });
-        });
+    function scrollCursos(direction) {
+      const slider = document.getElementById('cursosSlider');
+      if (slider) {
+        slider.scrollBy({ left: direction * 310, behavior: 'smooth' });
+      }
+    }
 
-        // B. Tarjetas de Planes/Precios
-        const botonesPrecios = document.querySelectorAll('.precio-card .btn-precio');
-        botonesPrecios.forEach(boton => {
-            boton.addEventListener('click', (e) => {
-                e.preventDefault(); // Detener enlace por defecto
-                const card = boton.closest('.precio-card');
-                const nombre = card.querySelector('h3')?.innerText || "Plan Digital";
-                const precio = card.querySelector('.monto')?.innerText || "Consultar";
-                agregarAlCarrito(nombre, precio);
-            });
-        });
-
-        // C. Fila de la Tabla de Tareas Escolares
-        const filasTareas = document.querySelectorAll('.fila-tarea');
-        filasTareas.forEach(fila => {
-            fila.addEventListener('click', () => {
-                const celdas = fila.getElementsByTagName('td');
-                const nombre = "Servicio: " + celdas[0].innerText;
-                const precio = celdas[3].innerText;
-                agregarAlCarrito(nombre, precio);
-            });
-        });
-
-        // D. Promos especiales de la sucursal Coquette
-        const promosCoquette = document.querySelectorAll('.promo-item');
-        promosCoquette.forEach(promo => {
-            promo.addEventListener('click', () => {
-                const nombre = "Promo: " + promo.querySelector('p').innerText;
-                const precio = promo.querySelector('.promo-precio').innerText;
-                agregarAlCarrito(nombre, precio);
-            });
-        });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') cerrarModalInfo();
     });
-</script>
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderServicios();
+      actualizarContadoresCarrito();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
 </body>
 </html>
