@@ -1,0 +1,35 @@
+# Permitir acceso general a buscadores y asistentes
+User-agent: *
+Allow: /
+
+# Permitir bots de OpenAI (ChatGPT)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Permitir bots de Anthropic (Claude)
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Permitir otros motores de búsqueda e IA
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://estudiantes-de-media-tecnica-calasa.vercel.app/sitemap.xml
